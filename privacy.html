@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — resume-scan</title>
+<meta name="description" content="Privacy policy for resume-scan cloud and desktop applications." />
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: #0F172A; max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; line-height: 1.7; }
+  h1 { font-size: 28px; } h2 { font-size: 19px; margin-top: 32px; } p, li { font-size: 15px; color: #334155; }
+  a { color: #0052CC; } .back { font-size: 14px; }
+</style>
+</head>
+<body>
+<p class="back"><a href="/">← resume-scan.com</a></p>
+<h1>Privacy Policy</h1>
+<p><em>Last updated: December 28, 2025</em></p>
+
+<p>resume-scan exists because career data is some of the most sensitive data you own. This policy describes exactly what we collect, where it lives, and what we never do.</p>
+
+<h2>1. The desktop application (local-first)</h2>
+<p>The resume-scan desktop app and self-hosted server process everything <strong>on your own machine</strong>. Your resumes, job descriptions, profiles, and application history never leave your device. We have no access to them — technically, not just contractually. No analytics, no tracking, no telemetry, no phone-home.</p>
+
+<h2>2. The hosted service (app.resume-scan.com)</h2>
+<p>If you choose the hosted service, we store the minimum needed to operate your workspace:</p>
+<ul>
+  <li><strong>Account data</strong>: your email address, display name, and password (as a scrypt hash — never plaintext) or Google account identity if you sign in with Google.</li>
+  <li><strong>Workspace data</strong>: the resumes, job descriptions, and application data you create, stored in your isolated per-user container on our server (Hetzner, Falkenstein, Germany).</li>
+  <li><strong>Operational metadata</strong>: usage counters (number of AI operations per day) needed to enforce plan limits.</li>
+</ul>
+<p>We do not sell, rent, or share your data with anyone. We do not use your data to train models. We do not read your resumes. There is no advertising and no third-party analytics on the hosted service.</p>
+
+<h2>3. AI processing</h2>
+<p>On the free tier, AI operations run on a shared small language model on our own server — your text does not go to any external AI provider. If you connect your own AI provider key (OpenAI, Anthropic, Google, or a local model), your text is sent to that provider under your own account and their privacy policy applies.</p>
+
+<h2>4. Third parties we rely on</h2>
+<ul>
+  <li><strong>Cloudflare</strong> — content delivery and DDoS protection (they see connection metadata like IP addresses, as any CDN does).</li>
+  <li><strong>Hetzner</strong> — server hosting in Germany.</li>
+  <li><strong>Google</strong> — only if you choose "Continue with Google": we receive your email and basic profile from Google to create your account.</li>
+</ul>
+
+<h2>5. Your rights</h2>
+<p>You can export or delete your workspace data at any time — it is yours. Deleting your account deletes your container and its contents. Email <a href="mailto:aram010522@gmail.com">aram010522@gmail.com</a> for any privacy request and it will be handled within 7 days.</p>
+
+<h2>6. Data security</h2>
+<p>Traffic is encrypted in transit (TLS). The server accepts web traffic only through Cloudflare's edge. Each user's workspace runs in an isolated container. Authentication tokens are scrypt-hashed or provider-issued. Rate limiting and anti-abuse gates protect the service.</p>
+
+<h2>7. Changes</h2>
+<p>If this policy changes, the updated version will be posted at this URL with a new date. Material changes will be announced in the app.</p>
+
+<h2>8. Contact</h2>
+<p>resume-scan is an open-source project maintained by Badru Prasanth. Contact: <a href="mailto:aram010522@gmail.com">aram010522@gmail.com</a> · Source code: <a href="https://github.com/badruprasanth8/resume-scan">github.com/badruprasanth8/resume-scan</a></p>
+</body>
+</html>
