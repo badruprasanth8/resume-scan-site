@@ -17,7 +17,7 @@ async function fetchText(url) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 10000);
   try {
-    const res = await fetch(url, { signal: ctrl.signal, redirect: 'follow' });
+    const res = await fetch(url, { signal: ctrl.signal, redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (compatible; resume-scan-smoke/1.0)' } });
     return { status: res.status, text: await res.text(), finalUrl: res.url };
   } catch (e) {
     return { status: 0, text: '', error: String(e) };
