@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>resume-scan vs Jobsuit.ai — open-source alternative comparison</title>
+<meta name="description" content="Open-source, local-first AI resume scanning, tailoring and recruiter matching. Your career data never leaves your machine. Free forever." />
+<meta property="og:title" content="resume-scan — the AI resume workspace that can't lie to you" />
+<meta property="og:description" content="Open-source, local-first. Trust-Shield-verified AI. Realtime evidence-based matching for recruiters. Free forever." />
+<meta property="og:image" content="assets/hiring-cockpit.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a:hover { color: var(--blue); }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .btn.ghost:hover { background: #EBF4FF; }
+  .hero { padding: 90px 0 60px; text-align: center; }
+  .hero h1 { font-size: 52px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p.sub { font-size: 19px; color: var(--mut); max-width: 640px; margin: 22px auto 34px; }
+  .hero .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .badges { display: flex; gap: 18px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+  .badges span { font-size: 13px; color: var(--mut); display: flex; align-items: center; gap: 6px; }
+  .badges b { color: var(--green); }
+  section { padding: 70px 0; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 34px; letter-spacing: -0.01em; font-weight: 800; text-align: center; margin-bottom: 14px; }
+  .lede { text-align: center; color: var(--mut); max-width: 620px; margin: 0 auto 44px; font-size: 16px; }
+  .shot { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(15,23,42,.09); max-width: 100%; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 26px; background: #fff; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--mut); }
+  .feature-list { list-style: none; }
+  .feature-list li { padding: 7px 0 7px 28px; position: relative; font-size: 15px; }
+  .feature-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+  .shield-demo { background: var(--ink); color: #E2E8F0; border-radius: 14px; padding: 34px; font-size: 15px; }
+  .shield-demo .row { padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-family: ui-monospace, monospace; font-size: 13.5px; }
+  .shield-demo .ai { background: #1E293B; }
+  .shield-demo .catch { background: #7F1D1D; color: #FECACA; }
+  .shield-demo .fix { background: #064E3B; color: #A7F3D0; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .compare th, .compare td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  .compare th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); }
+  .compare td:first-child { font-weight: 600; }
+  .yes { color: var(--green); font-weight: 700; }
+  .no { color: #B91C1C; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; }
+  footer a { color: var(--blue); text-decoration: none; }
+  .cols { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  @media (max-width: 800px) { .grid2, .grid3 { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; } nav .links a:not(.btn) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+    <div class="links">
+      <a href="#jobseekers">Job seekers</a>
+      <a href="#recruiters">Recruiters</a>
+      <a href="#compare">Compare</a>
+      <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+      <a class="btn" style="padding:9px 18px" href="https://github.com/badruprasanth8/resume-scan/releases">Download</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>resume-scan vs Jobsuit.ai</h1>
+    <p class="sub">An honest, feature-by-feature comparison for people evaluating AI resume tools — written by the resume-scan maintainers, with the competitor's genuine advantages included.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>The short version</h2>
+    <p class="lede">Jobsuit is a polished cloud SaaS for candidates. resume-scan is open-source, local-first software for candidates <em>and</em> recruiters — and the only tool that verifies its own AI output. If you want zero setup and don't care where your resume lives, Jobsuit is fine. If privacy, honesty, or recruiter workflows matter, resume-scan is strictly stronger.</p>
+    <table class="compare">
+      <tr><th>Capability</th><th>resume-scan</th><th>Jobsuit.ai</th></tr>
+      <tr><td>Resume analysis / ATS score</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Per-job tailoring</td><td class="yes">✓ evidence-bound</td><td class="yes">✓ unverified</td></tr>
+      <tr><td>AI output verified before display</td><td class="yes">✓ Trust Shield — quotes, numbers, skills validated</td><td class="no">✗ output taken on trust</td></tr>
+      <tr><td>Question-first enrichment</td><td class="yes">✓ answers banked + reused</td><td class="yes">✓ asks before suggesting</td></tr>
+      <tr><td>Templates</td><td class="yes">✓ 50 measured, PDF parity</td><td class="yes">✓ ATS-friendly</td></tr>
+      <tr><td>Cover letters</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td>Application tracking</td><td class="yes">✓ durable, auditable</td><td class="yes">✓</td></tr>
+      <tr><td>Recruiter workspace (JDs, matching, cockpit)</td><td class="yes">✓ full</td><td class="no">✗</td></tr>
+      <tr><td>Realtime evidence-quoted matching</td><td class="yes">✓</td><td class="no">✗</td></tr>
+      <tr><td>Job-board scanning + guided form fill</td><td class="yes">✓ never auto-submits</td><td class="no">✗</td></tr>
+      <tr><td>Data privacy</td><td class="yes">✓ never leaves your machine</td><td class="no">✗ cloud servers</td></tr>
+      <tr><td>Works offline</td><td class="yes">✓</td><td class="no">✗</td></tr>
+      <tr><td>Open source / auditable</td><td class="yes">✓ EPL-2.0</td><td class="no">✗ proprietary</td></tr>
+      <tr><td>Price</td><td class="yes">free forever</td><td>freemium + paid credits</td></tr>
+      <tr><td>UI languages</td><td class="no">English only</td><td class="yes">multiple</td></tr>
+      <tr><td>Onboarding polish</td><td>good, improving</td><td class="yes">very polished</td></tr>
+    </table>
+
+    <h2 style="margin-top:60px">Where Jobsuit is genuinely better</h2>
+    <p class="lede">Multi-language UI, slicker marketing-grade onboarding, and zero-install convenience — it's a website, not an app you run. If those matter most, use it.</p>
+
+    <h2 style="margin-top:40px">Where resume-scan is strictly better</h2>
+    <p class="lede">Trust (verified AI vs unverified), privacy (local vs cloud), recruiter features (full workspace vs none), automation depth (scanning, form fill), and price (free vs credits). Jobsuit also cannot tell you when its AI is wrong — resume-scan is architecturally unable to show you unverified claims.</p>
+
+    <div style="text-align:center;margin-top:50px">
+      <a class="btn" href="https://github.com/badruprasanth8/resume-scan/releases">Try resume-scan free</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <span>resume-scan — open source under EPL-2.0</span>
+    <span><a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> · <a href="https://github.com/badruprasanth8/resume-scan/releases">Releases</a> · <a href="compare-jobsuit.html">Comparisons</a></span>
+  </div>
+</footer>
+</body>
+</html>

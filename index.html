@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>resume-scan — open-source, local-first AI resume workspace</title>
+<meta name="description" content="Open-source, local-first AI resume scanning, tailoring and recruiter matching. Your career data never leaves your machine. Free forever." />
+<meta property="og:title" content="resume-scan — the AI resume workspace that can't lie to you" />
+<meta property="og:description" content="Open-source, local-first. Trust-Shield-verified AI. Realtime evidence-based matching for recruiters. Free forever." />
+<meta property="og:image" content="assets/hiring-cockpit.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a:hover { color: var(--blue); }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .btn.ghost:hover { background: #EBF4FF; }
+  .hero { padding: 90px 0 60px; text-align: center; }
+  .hero h1 { font-size: 52px; line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p.sub { font-size: 19px; color: var(--mut); max-width: 640px; margin: 22px auto 34px; }
+  .hero .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .badges { display: flex; gap: 18px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+  .badges span { font-size: 13px; color: var(--mut); display: flex; align-items: center; gap: 6px; }
+  .badges b { color: var(--green); }
+  section { padding: 70px 0; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 34px; letter-spacing: -0.01em; font-weight: 800; text-align: center; margin-bottom: 14px; }
+  .lede { text-align: center; color: var(--mut); max-width: 620px; margin: 0 auto 44px; font-size: 16px; }
+  .shot { border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(15,23,42,.09); max-width: 100%; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 26px; background: #fff; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--mut); }
+  .feature-list { list-style: none; }
+  .feature-list li { padding: 7px 0 7px 28px; position: relative; font-size: 15px; }
+  .feature-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+  .shield-demo { background: var(--ink); color: #E2E8F0; border-radius: 14px; padding: 34px; font-size: 15px; }
+  .shield-demo .row { padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-family: ui-monospace, monospace; font-size: 13.5px; }
+  .shield-demo .ai { background: #1E293B; }
+  .shield-demo .catch { background: #7F1D1D; color: #FECACA; }
+  .shield-demo .fix { background: #064E3B; color: #A7F3D0; }
+  .compare { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .compare th, .compare td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  .compare th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--mut); }
+  .compare td:first-child { font-weight: 600; }
+  .yes { color: var(--green); font-weight: 700; }
+  .no { color: #B91C1C; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; }
+  footer a { color: var(--blue); text-decoration: none; }
+  .cols { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  @media (max-width: 800px) { .grid2, .grid3 { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; } nav .links a:not(.btn) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+    <div class="links">
+      <a href="#jobseekers">Job seekers</a>
+      <a href="#recruiters">Recruiters</a>
+      <a href="#compare">Compare</a>
+      <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+      <a class="btn" style="padding:9px 18px" href="https://github.com/badruprasanth8/resume-scan/releases">Download</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>The AI resume workspace<br/>that <em>can't lie to you</em></h1>
+    <p class="sub">Open-source and local-first. Scan, tailor and track applications — or match candidates to JDs as a recruiter — with every AI-written claim verified against evidence before it's shown. Your career data never leaves your machine.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/badruprasanth8/resume-scan/releases">Download — free forever</a>
+      <a class="btn ghost" href="https://github.com/badruprasanth8/resume-scan">Star on GitHub</a>
+    </div>
+    <div class="badges">
+      <span><b>✓</b> Open source (EPL-2.0)</span>
+      <span><b>✓</b> Works fully offline</span>
+      <span><b>✓</b> No API keys, no cloud</span>
+      <span><b>✓</b> Windows · macOS · Linux</span>
+    </div>
+  </div>
+</div>
+
+<section class="alt" id="shield">
+  <div class="wrap">
+    <h2>Every other AI resume tool can fabricate. Ours verifiably can't.</h2>
+    <p class="lede">Before any AI-written explanation reaches your screen, the Trust Shield checks every factual anchor: quotes must appear verbatim in the resume, numbers must come from real inputs, no unevaluated skills, no invented gaps. Anything unverifiable degrades honestly to exact facts — labeled as such.</p>
+    <div class="grid2">
+      <div class="shield-demo">
+        <div class="row ai">🤖 AI draft: "Strongest coverage is Kubernetes at 80%…"</div>
+        <div class="row catch">🛡 Trust Shield: REJECTED — claims Kubernetes is strongest, but actual strongest is React (90%). Numbers borrowed from the wrong metric.</div>
+        <div class="row fix">✓ Shown instead: exact evidence-checked facts — "Strongest coverage: React (90%). Weakest: Kubernetes (40%)."</div>
+      </div>
+      <div>
+        <ul class="feature-list">
+          <li>Quoted evidence must exist verbatim in the resume</li>
+          <li>Every number must trace to real matcher inputs</li>
+          <li>Invented skills and gaps are rejected, not shown</li>
+          <li>Model offline? Exact rule-based facts, honestly labeled</li>
+          <li>This isn't a claim — it's 70+ automated validation tests</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jobseekers">
+  <div class="wrap">
+    <h2>For job seekers</h2>
+    <p class="lede">Upload your resume, see exactly what automated screening will miss, tailor to each job without inventing experience, and track every application.</p>
+    <div class="grid2">
+      <img class="shot" src="assets/profile-editor-ats.png" alt="Profile editor with live ATS scoring" loading="lazy" />
+      <div>
+        <ul class="feature-list">
+          <li>ATS readiness score with exact, fixable findings</li>
+          <li>120 declarative AI capabilities through a chat editor</li>
+          <li>50 measured professional templates, PDF parity</li>
+          <li>Per-job tailoring — evidence-bound, never fabricated</li>
+          <li>Job-board scanning with honest fit ranking</li>
+          <li>Guided form fill that never auto-submits</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:44px">
+      <div>
+        <h3 style="font-size:22px;margin-bottom:10px">Gap questions that respect the truth</h3>
+        <p style="color:var(--mut);font-size:15px">When a job asks for something your resume doesn't show, we don't paper over it — we ask. Your real answers save to a personal memory bank and get reused in future applications. Nothing is ever claimed that you didn't type yourself.</p>
+      </div>
+      <img class="shot" src="assets/ai-editor.png" alt="AI Editor with trust-shielded capabilities" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="recruiters">
+  <div class="wrap">
+    <h2>For recruiters</h2>
+    <p class="lede">Paste a JD — the pool is scored before you finish blinking. Upload a resume — it's instantly scored against every open JD. Every score shows the exact resume lines that prove it.</p>
+    <div class="grid2">
+      <img class="shot" src="assets/hiring-matches.png" alt="Matches with quoted resume evidence" loading="lazy" />
+      <div>
+        <ul class="feature-list">
+          <li>Realtime matching — no manual "run" step, ever</li>
+          <li>Quoted evidence per requirement, not black-box scores</li>
+          <li>AI explains "why" in plain language — evidence-checked</li>
+          <li>KPI cockpit: coverage heatmap, funnel, vendor quality</li>
+          <li>Duplicate review, anonymized exports, audit without PII</li>
+          <li>Validated at 2,000 candidates — sub-millisecond search</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:44px;text-align:center">
+      <img class="shot" src="assets/hiring-cockpit-demo.gif" alt="Pin a JD and open its KPI cockpit" loading="lazy" style="max-width:820px" />
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>How it compares</h2>
+    <p class="lede">The honest matrix. Where a competitor is better, we say so.</p>
+    <table class="compare">
+      <tr><th>Capability</th><th>resume-scan</th><th>Jobsuit / Teal / Rezi</th></tr>
+      <tr><td>AI output verified against evidence</td><td class="yes">✓ always</td><td class="no">✗ none verify</td></tr>
+      <tr><td>Your data stays on your machine</td><td class="yes">✓ local-first</td><td class="no">✗ cloud SaaS</td></tr>
+      <tr><td>Works offline</td><td class="yes">✓</td><td class="no">✗</td></tr>
+      <tr><td>Recruiter workspace</td><td class="yes">✓ full</td><td class="no">✗ candidate-only</td></tr>
+      <tr><td>Job-board scanning + form fill</td><td class="yes">✓</td><td class="no">✗</td></tr>
+      <tr><td>Price</td><td class="yes">free, open source</td><td>freemium, credits</td></tr>
+      <tr><td>UI languages</td><td class="no">English</td><td class="yes">several</td></tr>
+    </table>
+    <p class="lede" style="margin-top:30px">Deep dives: <a href="compare-jobsuit.html">resume-scan vs Jobsuit.ai</a></p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap" style="text-align:center">
+    <h2>Get started in two minutes</h2>
+    <p class="lede">Desktop installers for Windows, macOS (Silicon + Intel) and Linux. Or <code>docker compose up</code>. No accounts, no keys, no cloud.</p>
+    <div class="cta" style="display:flex;gap:14px;justify-content:center">
+      <a class="btn" href="https://github.com/badruprasanth8/resume-scan/releases">Download v1.1.5</a>
+      <a class="btn ghost" href="https://github.com/badruprasanth8/resume-scan">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <span>resume-scan — open source under EPL-2.0</span>
+    <span><a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> · <a href="https://github.com/badruprasanth8/resume-scan/releases">Releases</a> · <a href="compare-jobsuit.html">Comparisons</a></span>
+  </div>
+</footer>
+</body>
+</html>
