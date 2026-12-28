@@ -1,0 +1,35 @@
+# Deploy + production smoke. Cloudflare Pages is direct-upload (never git-
+# connected — this workflow IS the deploy pipeline), so every push publishes
+# and then validates what visitors actually get. The schedule catches external
+# breakage (DNS, cert expiry, hosted app down) even when nothing ships.
+name: Deploy + production smoke
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'schedule'
+        run: npx -y wrangler@3 pages deploy . --project-name=resume-scan --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Let the deploy propagate
+        if: github.event_name != 'schedule'
+        run: sleep 45
+      - name: Smoke the live site
+        run: node scripts/smoke.mjs https://resume-scan.com
