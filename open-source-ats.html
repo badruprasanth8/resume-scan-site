@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open Source ATS — a modern applicant tracking system you can run today | resume-scan</title>
+<meta name="description" content="The open-source ATS category is a graveyard of abandoned projects. resume-scan ships a working modern recruiter workspace: evidence-quoted matching at scale, pipeline, KPI cockpit. Free forever." />
+<meta name="keywords" content="open source ats, open source applicant tracking system, free ats for recruiters, self hosted ats, open source recruiting software" />
+<link rel="canonical" href="https://resume-scan.com/open-source-ats.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/open-source-ats.html" />
+<meta property="og:title" content="Open Source ATS — a modern applicant tracking system you can run today | resume-scan" />
+<meta property="og:description" content="The open-source ATS category is a graveyard of abandoned projects. resume-scan ships a working modern recruiter workspace: evidence-quoted matching at scale, pipeline, KPI cockpit. Free forever." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Open Source ATS — a modern applicant tracking system you can run today | resume-scan" />
+<meta name="twitter:description" content="The open-source ATS category is a graveyard of abandoned projects. resume-scan ships a working modern recruiter workspace: evidence-quoted matching at scale, pipeline, KPI cockpit. Free forever." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>The open-source ATS that actually exists</h1>
+      <p class="sub">Evidence-quoted candidate matching at scale, full pipeline, and candidate data that never leaves your control. Free and auditable.</p>
+    </div>
+
+<h2>The state of open-source recruiting software</h2>
+<p>Search for open-source applicant tracking systems and you'll find a graveyard: abandoned PHP projects, enterprise Java applications last updated years ago, and a few self-hosted CRMs that grudgingly track candidates. Meanwhile the commercial ATS market charges per-seat prices that put real tooling out of reach for independent recruiters, small agencies, and hiring managers at companies too small for an enterprise contract.</p>
+<p>resume-scan includes a complete recruiter workspace — and because it's open-source under EPL-2.0, it may be the only modern open-source ATS you can actually run today.</p>
+
+<h2>What the recruiter workspace does</h2>
+<ul>
+  <li><strong>Evidence-quoted matching at scale.</strong> Paste a job description; every candidate is scored against every requirement with verbatim quotes from their resume as proof. Validated at 2,000 candidates and 20,000 matches with sub-millisecond re-ranking — the pool re-sorts live as you adjust requirements.</li>
+  <li><strong>The coverage heatmap.</strong> See which requirements your whole pool misses at a glance — the fastest way to tell an unrealistic JD apart from a weak candidate pool.</li>
+  <li><strong>KPI cockpit per job.</strong> Score distribution, submission funnel, vendor quality — every number an exact aggregate, never an estimate. The AI narrative that summarizes your pool is verified against those numbers before it's shown.</li>
+  <li><strong>Full pipeline.</strong> Clients, projects, teams, vendors, duplicate detection, anonymized shortlist exports for client submission.</li>
+</ul>
+
+<h2>Why open-source matters more for recruiters than anyone</h2>
+<p>You hold candidate data in trust — sometimes thousands of resumes containing the most sensitive details of people's working lives. With a commercial SaaS ATS, that data sits on someone else's servers, processed by terms of service you haven't read. With resume-scan the code is auditable, the desktop deployment keeps every byte on your own machine, and no third-party AI APIs process candidate resumes. When a candidate asks how their data is handled, you can answer precisely.</p>
+
+<h2>Honest limitations</h2>
+<p>This is not an enterprise suite. There's no multi-user permissioning depth, no interview-scheduling calendar integration, no careers-page builder. What it does — evidence-first matching, pipeline management, candidate-data privacy — it does well and honestly. If you need the full enterprise surface, you need an enterprise budget. If you need to find the right candidates in a large pool and prove why you picked them, this is the tool.</p>
+
+  </div>
+  
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 style="color:#fff">Try it yourself</h2>
+      <p>Free and open-source — desktop app or hosted workspace. Five minutes to your first honest result.</p>
+      <a class="btn" href="https://app.resume-scan.com/signup">Start free</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker">ATS resume checker</a> ·
+      <a href="/ats-resume-checker-india">ATS checker for India</a> ·
+      <a href="/ai-resume-tailoring">AI resume tailoring</a> ·
+      <a href="/open-source-resume-builder">Open-source resume builder</a> ·
+      <a href="/resume-templates">50 templates</a> ·
+      <a href="/resume-scanner">Resume scanner</a> ·
+      <a href="/candidate-matching-software">Candidate matching</a> ·
+      <a href="/how-ats-parsing-works">How ATS parsing works</a> ·
+      <a href="/why-resumes-get-rejected">Why resumes get rejected</a> ·
+      <a href="/compare-teal">vs Teal</a> ·
+      <a href="/compare-rezi">vs Rezi</a> ·
+      <a href="/compare-jobscan">vs Jobscan</a> ·
+      <a href="/compare-zety">vs Zety</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
