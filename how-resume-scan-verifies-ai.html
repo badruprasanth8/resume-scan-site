@@ -92,6 +92,9 @@
 <p>Ask any large language model whether a resume matches a requirement and it will give you a confident answer with confident evidence. Sometimes the evidence is real. Sometimes it is a paraphrase presented as a quote. Sometimes it is a fabrication — a line that sounds exactly like something a resume would say, but that appears nowhere in the document.</p>
 <p>This is not a edge case you can prompt away. Smaller, faster models — the kind that make a free product economically possible — do it more often. Every closed-source competitor runs the same class of models and shows you the output raw. You cannot tell which parts are true.</p>
 
+<h2>Layer 0: the fabrication shield</h2>
+<p>Before any inference runs at all, a regex-fast guardrail classifies every request to the AI editor. Ask it to invent experience — "write that I worked at Netflix for 3 years", "add 5 years of kubernetes experience at Google" — and it refuses in under 10 milliseconds: <em>"I can only work with verified experience. I will never invent employers, degrees or metrics, but I can help you present your real background at its strongest."</em> The refusal matrix is regression-tested in CI, including the false-positive side: benign editing requests must keep passing, because a guardrail that blocks real work is worse than none — users route around it.</p>
+
 <h2>Layer 1: verbatim grounding</h2>
 <p>When deep-check evaluates a requirement ("5+ years of Go"), the model must cite the exact resume line it is relying on. resume-scan then checks that citation <em>verbatim</em> against the actual document text — normalized for case, punctuation, and Unicode, but otherwise exact. "Go" does not match inside "Django". "C++" does not match "C#". A quote the model invented — even a plausible one — fails the check.</p>
 <p>This sounds obvious. It is not standard practice. Most tools never show you the evidence at all, so there is nothing to check.</p>
