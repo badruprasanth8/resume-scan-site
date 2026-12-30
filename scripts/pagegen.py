@@ -126,10 +126,18 @@ BODY = '''  <div class="wrap">
     <div style="margin-top:14px;font-size:13px;color:#64748B">
       <strong style="color:#0F172A">Guides:</strong>
       <a href="/ats-resume-checker.html">ATS resume checker</a> ·
+      <a href="/ats-resume-checker-india.html">ATS checker for India</a> ·
       <a href="/ai-resume-tailoring.html">AI resume tailoring</a> ·
       <a href="/open-source-resume-builder.html">Open-source resume builder</a> ·
+      <a href="/resume-templates.html">50 templates</a> ·
       <a href="/resume-scanner.html">Resume scanner</a> ·
-      <a href="/candidate-matching-software.html">Candidate matching</a>
+      <a href="/candidate-matching-software.html">Candidate matching</a> ·
+      <a href="/how-ats-parsing-works.html">How ATS parsing works</a> ·
+      <a href="/why-resumes-get-rejected.html">Why resumes get rejected</a> ·
+      <a href="/compare-teal.html">vs Teal</a> ·
+      <a href="/compare-rezi.html">vs Rezi</a> ·
+      <a href="/compare-jobscan.html">vs Jobscan</a> ·
+      <a href="/compare-zety.html">vs Zety</a>
     </div>
   </div>
 </footer>
