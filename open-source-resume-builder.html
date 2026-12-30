@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open-Source Resume Builder — local-first, evidence-verified | resume-scan</title>
+<meta name="description" content="Build your resume with an open-source, local-first workspace: 50+ ATS-safe templates, AI editing that can't fabricate, and privacy you can audit. Free forever." />
+<meta name="keywords" content="open source resume builder, free resume builder, local-first resume, privacy resume builder, ats resume templates" />
+<link rel="canonical" href="https://resume-scan.com/open-source-resume-builder.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/open-source-resume-builder.html" />
+<meta property="og:title" content="Open-Source Resume Builder — local-first, evidence-verified | resume-scan" />
+<meta property="og:description" content="Build your resume with an open-source, local-first workspace: 50+ ATS-safe templates, AI editing that can't fabricate, and privacy you can audit. Free forever." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Open-Source Resume Builder — local-first, evidence-verified | resume-scan" />
+<meta name="twitter:description" content="Build your resume with an open-source, local-first workspace: 50+ ATS-safe templates, AI editing that can't fabricate, and privacy you can audit. Free forever." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What license is it under?", "acceptedAnswer": {"@type": "Answer", "text": "EPL-2.0 \u2014 a business-friendly open-source license. Use it, fork it, build on it."}}, {"@type": "Question", "name": "Do I need to be technical to use it?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 desktop installers for Windows, macOS and Linux, or the hosted version with zero setup. Technical users can self-host or audit the code."}}, {"@type": "Question", "name": "Is the AI really local?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the desktop app runs extraction and inference with local models on your machine. The hosted service runs the same models on isolated infrastructure, never third-party AI APIs for your career data."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. The desktop app is free forever; the hosted workspace is free on the current tier."}}]}
+</script>
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit.html">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>The open-source resume builder you can actually trust</h1>
+      <p class="sub">Auditable code, local-first AI, and a simple rule enforced in the architecture: it cannot invent your career.</p>
+    </div>
+    
+<h2>Why open-source matters for your career data</h2>
+<p>Your resume is the most concentrated document of your professional life: every employer, every date, your salary history, your contact details. Handing it to a closed-source resume builder means trusting a black box with data that can be sold, leaked, or fed into training sets — and most privacy policies are written to permit exactly that.</p>
+<p>An open-source resume builder inverts the power relationship. The code is public and auditable. When resume-scan says your data doesn't leave your machine, you don't have to believe the marketing — you can read the network calls, or the lack of them.</p>
+
+<h2>What you can build with it</h2>
+<ul>
+  <li><strong>50+ templates, ATS-safe by design.</strong> From strict single-column layouts for rigid parsers to designed two-column formats — all exportable to PDF and DOCX, with proper font embedding including CJK scripts.</li>
+  <li><strong>Extraction instead of data entry.</strong> Upload your existing resume and the career graph builds itself — roles, dates, skills — with column-aware parsing that handles real-world layouts. Multilingual: verified on English, German, French and Spanish.</li>
+  <li><strong>AI editing with evidence rules.</strong> 120 capabilities — rewrite bullets, tighten summaries, restyle layouts — all bound by the Trust-Shield so no output can fabricate your history.</li>
+  <li><strong>Live A4 preview.</strong> What you see is the print-accurate page, with zoom, page-fill estimation and one-click export.</li>
+  <li><strong>The whole job search, not just the document.</strong> Scan job boards in your market with currency-aware salary conversion, tailor per application, track every stage in one workspace.</li>
+</ul>
+
+<h2>Local-first, in the literal sense</h2>
+<p>The desktop app runs its AI inference on your own machine using local models. Your resume is parsed locally, stored locally, and never synchronized anywhere unless you choose the hosted service. For recruiters, the same architecture scales to thousands of candidate profiles with the same evidence guarantees.</p>
+
+<h2>Prefer hosted?</h2>
+<p>The hosted version at app.resume-scan.com runs the same open codebase. Your data lives in your own isolated workspace container — never shared with other tenants — and you can export everything or erase it completely at any time, a process verified end-to-end including backup rotation windows. The privacy policy says exactly what is stored and why, in plain language.</p>
+
+<h2>Audit it yourself</h2>
+<p>The full source — application, extraction pipeline, AI capabilities, trust verification — is on GitHub under EPL-2.0. Issues and pull requests are public; the development process happens in the open, including the honest backlog of what doesn't work yet.</p>
+
+  </div>
+  <section><div class="wrap"><h2>Frequently asked questions</h2><div class="faq-list"><details class="faq-item"><summary>What license is it under?</summary><p>EPL-2.0 — a business-friendly open-source license. Use it, fork it, build on it.</p></details><details class="faq-item"><summary>Do I need to be technical to use it?</summary><p>No — desktop installers for Windows, macOS and Linux, or the hosted version with zero setup. Technical users can self-host or audit the code.</p></details><details class="faq-item"><summary>Is the AI really local?</summary><p>Yes — the desktop app runs extraction and inference with local models on your machine. The hosted service runs the same models on isolated infrastructure, never third-party AI APIs for your career data.</p></details><details class="faq-item"><summary>What does it cost?</summary><p>Nothing. The desktop app is free forever; the hosted workspace is free on the current tier.</p></details></div></div></section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 style="color:#fff">Try it on your own resume</h2>
+      <p>Free and open-source — desktop app or hosted workspace. Five minutes to your first honest score.</p>
+      <a class="btn" href="https://app.resume-scan.com/signup">Start free</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy.html">Privacy</a> ·
+    <a href="/terms.html">Terms</a>
+  </div>
+</footer>
+</body>
+</html>

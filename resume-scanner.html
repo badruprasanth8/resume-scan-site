@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resume Scanner — scan the job market with evidence-honest matching | resume-scan</title>
+<meta name="description" content="Scan five job sources for your market with currency-aware salaries, eligibility filtering and match scores decomposed into evidence. Free and open-source." />
+<meta name="keywords" content="resume scanner, job scanner, job search scanner, job matching tool, scan jobs by resume" />
+<link rel="canonical" href="https://resume-scan.com/resume-scanner.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/resume-scanner.html" />
+<meta property="og:title" content="Resume Scanner — scan the job market with evidence-honest matching | resume-scan" />
+<meta property="og:description" content="Scan five job sources for your market with currency-aware salaries, eligibility filtering and match scores decomposed into evidence. Free and open-source." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Resume Scanner — scan the job market with evidence-honest matching | resume-scan" />
+<meta name="twitter:description" content="Scan five job sources for your market with currency-aware salaries, eligibility filtering and match scores decomposed into evidence. Free and open-source." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which job boards does it scan?", "acceptedAnswer": {"@type": "Answer", "text": "Five sources including RemoteOK and region-aware boards. India inventory depends partially on free API keys for some boards \u2014 the scan tells you honestly when a source is dark."}}, {"@type": "Question", "name": "Does it work outside the US?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 it's built market-aware: multi-city scanning, work-mode filtering, currency conversion including \u20b9 lakh salaries, and eligibility penalties for restricted roles."}}, {"@type": "Question", "name": "How current are the results?", "acceptedAnswer": {"@type": "Answer", "text": "Scans run live against the sources on demand \u2014 results are as fresh as the boards themselves, with pacing that keeps you unblocked."}}, {"@type": "Question", "name": "Is scanning free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 included in the open-source app and the free hosted tier. No credits or paywalled result counts."}}]}
+</script>
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit.html">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>A resume scanner that tells you what you can actually get</h1>
+      <p class="sub">Scan the job market for your city and work mode — with salaries converted to your currency, restricted roles filtered, and every match explained by evidence.</p>
+    </div>
+    
+<h2>Scanning the job market is broken — here's the honest version</h2>
+<p>Type your role into a job board and you get thousands of results sorted by whoever paid the most, salted with positions you're not eligible for, in countries you can't work in, at salaries hidden behind "competitive". Scanning the market properly means answering a different question: <strong>of the roles I can actually take, which ones fit me best — and can I prove it?</strong></p>
+
+<h2>How resume-scan scans</h2>
+<ul>
+  <li><strong>Your market, not a generic one.</strong> Choose your cities and work modes — Bengaluru, Hyderabad, Remote-India, anywhere — and scan five job sources with country-aware filtering. US-only positions on an India scan are penalized or excluded instead of outranking real options.</li>
+  <li><strong>Currency that converts before it compares.</strong> A ₹12 lakh minimum means a $60,000 remote role is correctly evaluated against it — the scan converts salaries to your currency before comparing, including Indian lakh notation. Most scanners skip this entirely.</li>
+  <li><strong>Match scores with evidence.</strong> Every match decomposes into which requirements your career covers, partially covers, or honestly lacks. No black-box percentages — you see the working.</li>
+  <li><strong>Clustered target roles.</strong> Results group into role clusters — so a scan returns "47 Software Engineer matches, 12 Design Engineer" instead of an undifferentiated dump — each with verified overlap analysis.</li>
+  <li><strong>Paced like a human.</strong> Scanning respects source rate limits deliberately, so your results keep flowing week after week instead of getting your IP blocked.</li>
+</ul>
+
+<h2>From scan to application in one workspace</h2>
+<p>Scanning is only the first step. Every promising role is one click from a tailored resume — verified against your real experience — and the application tracker records what went where, in which version, at what stage. The funnel analytics then tell you the truth about your pipeline: scan-to-match rates, response rates, velocity — measured, never estimated.</p>
+
+<h2>Free means free</h2>
+<p>Job scanning is included in the open-source desktop app — no credits, no scan limits sold back to you, no premium tier gatekeeping the roles you already qualify for. The hosted workspace is free on the current tier. The scan sources are public job boards; what you're paying for elsewhere is mostly the aggregation you can audit here.</p>
+
+<h2>What it won't do</h2>
+<p>It won't claim remote roles are "worldwide" when they're US-only. It won't invent jobs to fill a quota. And when a scan returns little — thin markets happen — it tells you that plainly instead of padding results with noise. The product's premise is that a job search run on honest information beats one run on flattery, and the scanning layer is built to that standard.</p>
+
+  </div>
+  <section><div class="wrap"><h2>Frequently asked questions</h2><div class="faq-list"><details class="faq-item"><summary>Which job boards does it scan?</summary><p>Five sources including RemoteOK and region-aware boards. India inventory depends partially on free API keys for some boards — the scan tells you honestly when a source is dark.</p></details><details class="faq-item"><summary>Does it work outside the US?</summary><p>Yes — it's built market-aware: multi-city scanning, work-mode filtering, currency conversion including ₹ lakh salaries, and eligibility penalties for restricted roles.</p></details><details class="faq-item"><summary>How current are the results?</summary><p>Scans run live against the sources on demand — results are as fresh as the boards themselves, with pacing that keeps you unblocked.</p></details><details class="faq-item"><summary>Is scanning free?</summary><p>Yes — included in the open-source app and the free hosted tier. No credits or paywalled result counts.</p></details></div></div></section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 style="color:#fff">Try it on your own resume</h2>
+      <p>Free and open-source — desktop app or hosted workspace. Five minutes to your first honest score.</p>
+      <a class="btn" href="https://app.resume-scan.com/signup">Start free</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy.html">Privacy</a> ·
+    <a href="/terms.html">Terms</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -7,12 +7,13 @@
 <meta name="description" content="Open-source AI resume scanning, tailoring and recruiter matching. Local-first on desktop — your career data never leaves your machine — or hosted in your own isolated workspace. Free tier forever." />
 <meta property="og:title" content="resume-scan — the AI resume workspace that can't lie to you" />
 <meta property="og:description" content="Open-source, local-first. Trust-Shield-verified AI. Realtime evidence-based matching for recruiters. Free forever." />
-<meta property="og:image" content="https://resume-scan.com/assets/hiring-cockpit.png" />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
 <link rel="canonical" href="https://resume-scan.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://resume-scan.com/" />
 <meta property="og:site_name" content="resume-scan" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
 <meta name="twitter:title" content="resume-scan — the AI resume workspace that can't lie to you" />
 <meta name="twitter:description" content="Open-source, local-first AI resume scanning, ATS tailoring and evidence-checked recruiter matching. Free forever." />
 <meta name="keywords" content="open source resume scanner, ATS checker, AI resume tailoring, local-first resume tool, jobsuit alternative, rezi alternative, recruiter candidate matching, self-hosted hiring" />
@@ -27,7 +28,16 @@
   "description": "Open-source, local-first AI resume workspace with trust-shield verified AI outputs, ATS scoring, job tailoring, and evidence-based recruiter matching.",
   "url": "https://resume-scan.com",
   "downloadUrl": "https://github.com/badruprasanth8/resume-scan/releases",
-  "license": "https://www.eclipse.org/legal/epl-2.0/"
+  "license": "https://www.eclipse.org/legal/epl-2.0/",
+  "isAccessibleForFree": true,
+  "operatingSystem": "Windows, macOS, Linux, Web",
+  "featureList": "ATS resume scoring, evidence-verified AI resume tailoring, job discovery across 5 sources, application tracking, recruiter candidate matching at scale, multilingual extraction, local-first privacy",
+  "author": {
+    "@type": "Organization",
+    "name": "resume-scan",
+    "url": "https://resume-scan.com/",
+    "sameAs": ["https://github.com/badruprasanth8/resume-scan"]
+  }
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -79,6 +89,13 @@
   .compare td:first-child { font-weight: 600; }
   .yes { color: var(--green); font-weight: 700; }
   .no { color: #B91C1C; }
+
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+  .faq-item summary::after { content: "+"; color: var(--blue); font-size: 20px; font-weight: 400; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item p { padding: 0 20px 16px; color: var(--mut); font-size: 14.5px; line-height: 1.6; }
   footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; }
   footer a { color: var(--blue); text-decoration: none; }
   .cols { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
@@ -140,6 +157,70 @@
   @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .hero h1, .hero p.sub, .hero .cta, .hero .badges, .hero-shot { animation: none !important; opacity: 1 !important; } }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "resume-scan",
+  "url": "https://resume-scan.com/"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is resume-scan really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes \u2014 the desktop app is open-source (EPL-2.0) and free forever, including the AI features when you run a local model. The hosted version at app.resume-scan.com is free on the current tier."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does my resume data leave my machine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On desktop, no \u2014 extraction and AI inference run locally, and your career data never leaves your machine. On the hosted service, your data lives in your own isolated workspace container, never shared with other users, and you can export or erase everything at any time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What makes it different from other AI resume builders?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every AI-written claim is verified against evidence from your actual career before it is shown \u2014 the Trust-Shield. If you ask it to invent experience you don't have, it refuses. Most tools happily fabricate; resume-scan is built so it can't lie to you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is ATS scoring and why does it matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Most large employers screen resumes with Applicant Tracking Systems before a human reads them. resume-scan scores your resume the way these systems parse it \u2014 structure, keywords, formatting \u2014 and shows exactly what to fix, then tailors per job with verified rewrites."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can recruiters use it too?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes \u2014 the hiring workspace matches thousands of candidates to a job description with quoted resume evidence for every requirement, a KPI cockpit, and honest zero-result reporting. The same evidence rules apply: no fabricated matches."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which job boards does it scan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Five sources including RemoteOK and region-aware boards, with country/currency-aware salary conversion \u2014 it understands \u20b9 lakh packages for India scans and penalizes roles you are not eligible for, like US-only positions on an India scan."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -209,7 +290,7 @@
     <h2 class="reveal">For job seekers</h2>
     <p class="lede">Upload your resume, see exactly what automated screening will miss, tailor to each job without inventing experience, and track every application.</p>
     <div class="grid2 reveal">
-      <img class="shot" src="assets/profile-editor-ats.png" alt="Profile editor with live ATS scoring" loading="lazy" />
+      <img class="shot" src="assets/profile-editor-ats.webp" alt="Profile editor with live ATS scoring" loading="lazy" />
       <div>
         <ul class="feature-list">
           <li>ATS readiness score with exact, fixable findings</li>
@@ -229,10 +310,10 @@
         <h3 style="font-size:22px;margin-bottom:10px">Gap questions that respect the truth</h3>
         <p style="color:var(--mut);font-size:15px">When a job asks for something your resume doesn't show, we don't paper over it — we ask. Your real answers save to a personal memory bank and get reused in future applications. Nothing is ever claimed that you didn't type yourself.</p>
       </div>
-      <img class="shot" src="assets/ai-editor.png" alt="AI Editor with trust-shielded capabilities" loading="lazy" />
+      <img class="shot" src="assets/ai-editor.webp" alt="AI Editor with trust-shielded capabilities" loading="lazy" />
     </div>
     <div class="grid2 reveal" style="margin-top:44px">
-      <img class="shot" src="assets/ai-capability-execution.png" alt="AI capability executing live — subagent routing, draft isolation, real-time re-render" loading="lazy" />
+      <img class="shot" src="assets/ai-capability-execution.webp" alt="AI capability executing live — subagent routing, draft isolation, real-time re-render" loading="lazy" />
       <div>
         <h3 style="font-size:22px;margin-bottom:10px">Watch a capability execute, not a chatbot type</h3>
         <p style="color:var(--mut);font-size:15px">Each capability runs as a routed subagent with its own declared permissions — changes stage in an isolated draft you can diff and undo, and the resume re-renders live as verified edits land. No black-box rewrites.</p>
@@ -251,7 +332,7 @@
     <h2 class="reveal">For recruiters</h2>
     <p class="lede">Paste a JD — the pool is scored before you finish blinking. Upload a resume — it's instantly scored against every open JD. Every score shows the exact resume lines that prove it.</p>
     <div class="grid2 reveal">
-      <img class="shot" src="assets/hiring-matches.png" alt="Matches with quoted resume evidence" loading="lazy" />
+      <img class="shot" src="assets/hiring-matches.webp" alt="Matches with quoted resume evidence" loading="lazy" />
       <div>
         <ul class="feature-list">
           <li>Realtime matching — no manual "run" step, ever</li>
@@ -329,12 +410,53 @@
   </div>
 </section>
 
+
+  <section id="faq" aria-label="Frequently asked questions">
+    <div class="wrap">
+      <h2 class="reveal">Frequently asked questions</h2>
+      <p class="lede reveal">Straight answers — the same standard the product holds itself to.</p>
+      <div class="faq-list reveal">
+    <details class="faq-item">
+      <summary>Is resume-scan really free?</summary>
+      <p>Yes — the desktop app is open-source (EPL-2.0) and free forever, including the AI features when you run a local model. The hosted version at app.resume-scan.com is free on the current tier.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does my resume data leave my machine?</summary>
+      <p>On desktop, no — extraction and AI inference run locally, and your career data never leaves your machine. On the hosted service, your data lives in your own isolated workspace container, never shared with other users, and you can export or erase everything at any time.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What makes it different from other AI resume builders?</summary>
+      <p>Every AI-written claim is verified against evidence from your actual career before it is shown — the Trust-Shield. If you ask it to invent experience you don't have, it refuses. Most tools happily fabricate; resume-scan is built so it can't lie to you.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is ATS scoring and why does it matter?</summary>
+      <p>Most large employers screen resumes with Applicant Tracking Systems before a human reads them. resume-scan scores your resume the way these systems parse it — structure, keywords, formatting — and shows exactly what to fix, then tailors per job with verified rewrites.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can recruiters use it too?</summary>
+      <p>Yes — the hiring workspace matches thousands of candidates to a job description with quoted resume evidence for every requirement, a KPI cockpit, and honest zero-result reporting. The same evidence rules apply: no fabricated matches.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which job boards does it scan?</summary>
+      <p>Five sources including RemoteOK and region-aware boards, with country/currency-aware salary conversion — it understands ₹ lakh packages for India scans and penalizes roles you are not eligible for, like US-only positions on an India scan.</p>
+    </details>
+      </div>
+    </div>
+  </section>
+
 <footer>
   <div class="wrap cols">
     <span>resume-scan — open source under EPL-2.0</span>
     <span><a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> · <a href="https://github.com/badruprasanth8/resume-scan/releases">Releases</a> · <a href="compare-jobsuit.html">Comparisons</a></span>
   </div>
-</footer>
+
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker.html">ATS resume checker</a> ·
+      <a href="/ai-resume-tailoring.html">AI resume tailoring</a> ·
+      <a href="/open-source-resume-builder.html">Open-source resume builder</a> ·
+      <a href="/resume-scanner.html">Resume scanner</a>
+    </div></footer>
 
 <footer style="border-top:1px solid #E2E8F0;margin-top:60px;padding:28px 20px;text-align:center;font-size:13px;color:#64748B">
   <div class="wrap">
