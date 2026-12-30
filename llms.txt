@@ -1,0 +1,23 @@
+# resume-scan
+
+> Open-source, local-first AI resume workspace for job seekers and recruiters. Every AI-written claim verified against career evidence before shown — fabrication structurally refused. Free under EPL-2.0.
+
+## Core pages
+- [ATS resume checker](https://resume-scan.com/ats-resume-checker): see what screening software actually extracts from your resume
+- [50 resume templates](https://resume-scan.com/resume-templates): all templates rendered by the real engine, free download no watermark
+- [Free resume builder, no signup](https://resume-scan.com/free-resume-builder-no-signup): open-source desktop app, no account or paywall
+- [AI resume tailoring](https://resume-scan.com/ai-resume-tailoring): evidence-bound tailoring, honest gaps instead of inserted keywords
+- [How to tailor a resume](https://resume-scan.com/how-to-tailor-resume): the honest methodology
+- [Job application tracker](https://resume-scan.com/job-application-tracker): pipeline connected to scanning and tailoring
+- [Cover letter generator](https://resume-scan.com/cover-letter-generator): per-job, evidence-bound
+- [India edition](https://resume-scan.com/ats-resume-checker-india): lakh-denominated salaries, CTC parsing, India-anchored scanning
+
+## For recruiters
+- [Open-source ATS](https://resume-scan.com/open-source-ats): modern recruiter workspace that actually exists
+- [Candidate matching software](https://resume-scan.com/candidate-matching-software): evidence-quoted matching at scale
+
+## Reference
+- [How ATS parsing works](https://resume-scan.com/how-ats-parsing-works): the technical reality of resume parsing
+- [Why resumes get rejected](https://resume-scan.com/why-resumes-get-rejected): the five failure modes
+- [GitHub](https://github.com/badruprasanth8/resume-scan): source code, EPL-2.0
+- [Hosted app](https://app.resume-scan.com): free tier, isolated tenant workspaces
