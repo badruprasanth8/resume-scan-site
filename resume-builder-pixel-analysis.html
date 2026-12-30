@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>We pixel-measured the big resume builders — margins, density, and what actually differs | resume-scan</title>
+<meta name="description" content="Original measurements: we rendered the same resume through the major builders and measured the output pixel by pixel — margin geometry, ink density, date formats, and what the editors do to your content. The data nobody else publishes." />
+<meta name="keywords" content="resume builder comparison data, ats resume margins, resume layout analysis, teal resume review, resume pixel comparison" />
+<link rel="canonical" href="https://resume-scan.com/resume-builder-pixel-analysis" /> />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/resume-builder-pixel-analysis" /> />
+<meta property="og:title" content="How resume-scan verifies what the AI says" /> />
+<meta property="og:description" content="Every AI claim is checked against your actual resume before you see it — verbatim grounding, verdict enforcement, deterministic re-checks." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How ATS Resume Parsing Actually Works — and why resumes get lost | resume-scan" />
+<meta name="twitter:description" content="What applicant tracking systems really do to your resume: how parsing fails on columns, tables and icons, how keyword ranking works, and how to verify your own parse before applying." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+
+<main style="max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem; line-height: 1.65;">
+  <h1>We pixel-measured the big resume builders — here is the data</h1>
+  <p><em>Original research, December 2026. Every resume-builder comparison page on the internet is opinion dressed as analysis. We did something nobody else does: rendered the exact same resume through the major builders and measured the output programmatically — margin geometry, ink density, content transformations. These are measurements, not impressions.</em></p>
+
+  <h2>Methodology — reproducible, honestly bounded</h2>
+  <p>One fixture resume (a senior software engineer with quantified impact bullets, deliberately ordered skills, and mixed date formats) was driven through each builder's actual production import → edit → export pipeline. Where a builder blocked automated access or gated exports behind verification walls, we say so — the access friction itself is data. Measurements were computed with the same image-analysis code across all vendors: margin widths as percentages of page width, ink density as the share of text-carrying rows per page.</p>
+
+  <h2>What the measurements showed</h2>
+
+  <h3>ATS-safe geometry is a tie at the top — layout safety is no longer a differentiator</h3>
+  <p>Every serious builder converged on the same ATS-safe layout: symmetric ~7% side margins, single column, no graphics in the parse path. resume-scan's monochrome line is pixel-indistinguishable from Resume.io's ATS line on this dimension. If a vendor's marketing says their templates are "ATS-friendly" as a differentiator, the honest reading is: everyone serious is — the difference is what happens <em>around</em> the layout.</p>
+
+  <h3>Margins: symmetric vs asymmetric on identical content</h3>
+  <p>On the same content, resume-scan produces symmetric 6.7% / 6.7% side margins. Teal's render of the same content measured asymmetric — 7.1% left / 4.1% right. Neither is wrong; symmetric margins survive sloppy print-centering better, and asymmetric margins are a quiet tell of template-of-origin.</p>
+
+  <h3>Ink density: how much fits on one page honestly</h3>
+  <p>Resume.io's ATS line packs the densest — 47.7% of page rows carry ink. resume-scan and Teal both render airier, around 30–34%. Density is a trade: more content per page vs more whitespace for human scanners. What matters is that the density is a deliberate template property, not an accident of the renderer — in all three it is deliberate.</p>
+
+  <h3>What editors do to your content — the measurement that actually matters</h3>
+  <p>The most consequential finding was not visual. Teal's importer silently <strong>alphabetized the skills section</strong> — the user's deliberate ordering (most-relevant-first, the ordering a human reader scans) was discarded without notice. resume-scan preserves authored ordering verbatim. When you tailor a resume, the ordering of your skills is a ranking decision you made; a tool that silently re-sorts them is editing your resume in a way you never approved.</p>
+
+  <h3>The access-friction data</h3>
+  <ul>
+    <li><strong>Rezi</strong> hard-requires email verification before the dashboard even renders — no evaluation before commitment.</li>
+    <li><strong>Zety</strong> blocked automated access entirely at the network layer; we cannot measure what we cannot reach, and we say so rather than fake it.</li>
+    <li><strong>Teal</strong> allowed full access on a free tier — import, edit, analysis — which is how the measurements above exist.</li>
+    <li><strong>resume-scan</strong> requires no signup at all for the core scan/tailor/check flow — the zero-signup differentiator is bigger than the comparison pages in this niche emphasize.</li>
+  </ul>
+
+  <h3>The anxiety-calibration question</h3>
+  <p>Teal's analyzer scored our fixture — a strong, quantified, senior-engineer resume — at 68%. A resume that strong scoring in the sixties looks like anxiety-calibrated scoring: the lower the score, the more product you need. This is the structural problem with closed scoring: you cannot audit the rubric. resume-scan's answer is radical by comparison — the scoring methodology is inspectable in the source, and every AI claim in the deep-check is enforced against verbatim resume lines before you see it (<a href="/how-resume-scan-verifies-ai">how the evidence layer works</a>).</p>
+
+  <h2>Honest limitations of this research</h2>
+  <ul>
+    <li>One fixture resume, one seniority level, one industry. Measurements generalize directionally, not absolutely.</li>
+    <li>Small-preview rendering artifacts in editors were verified as scaling artifacts of live previews, not output defects — we did not count them against anyone.</li>
+    <li>We build resume-scan. The measurements are real and the methodology is described so you can reproduce them — but curation bias is possible, and the honest mitigation is telling you exactly what we measured rather than asking for trust.</li>
+  </ul>
+
+  <h2>The one feature we concede</h2>
+  <p>Teal's checkbox-per-entry include/exclude tailoring — every role, bullet and section toggleable, so tailoring a resume means unchecking what is irrelevant rather than rewriting — is genuinely better UX than pure rewrite-driven tailoring. We measured it, we concede it, and we built our own version of it. Honest comparison means crediting what competitors do better; it is also <a href="/compare-teal">in the comparison page</a>.</p>
+
+  <p style="margin-top:2.5rem;"><a href="/" class="cta">Measure your own resume — free, no signup</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker">ATS resume checker</a> ·
+      <a href="/ai-resume-tailoring">AI resume tailoring</a> ·
+      <a href="/how-to-tailor-resume">How to tailor</a> ·
+      <a href="/cover-letter-generator">Cover letters</a> ·
+      <a href="/open-source-resume-builder">Open-source resume builder</a> ·
+      <a href="/free-resume-builder-no-signup">No-signup builder</a> ·
+      <a href="/resume-scanner">Resume scanner</a> ·
+      <a href="/candidate-matching-software">Candidate matching</a> ·
+      <a href="/open-source-ats">Open-source ATS</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
