@@ -145,5 +145,5 @@ BODY = '''  <div class="wrap">
 </html>'''
 
 def write(slug, **kw):
-    open(slug, 'w').write(render(slug, **kw))
+    open(slug + '.html', 'w').write(render(slug, **kw))
     print(slug, 'written')
