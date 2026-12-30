@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How ATS Resume Parsing Actually Works — and why resumes get lost | resume-scan</title>
+<meta name="description" content="What applicant tracking systems really do to your resume: how parsing fails on columns, tables and icons, how keyword ranking works, and how to verify your own parse before applying." />
+<meta name="keywords" content="how ats works, ats resume parsing, applicant tracking system explained, why ats rejects resumes, ats parse test" />
+<link rel="canonical" href="https://resume-scan.com/how-ats-parsing-works.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/how-ats-parsing-works.html" />
+<meta property="og:title" content="How ATS Resume Parsing Actually Works — and why resumes get lost | resume-scan" />
+<meta property="og:description" content="What applicant tracking systems really do to your resume: how parsing fails on columns, tables and icons, how keyword ranking works, and how to verify your own parse before applying." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How ATS Resume Parsing Actually Works — and why resumes get lost | resume-scan" />
+<meta name="twitter:description" content="What applicant tracking systems really do to your resume: how parsing fails on columns, tables and icons, how keyword ranking works, and how to verify your own parse before applying." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit.html">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>How ATS resume parsing actually works</h1>
+      <p class="sub">The machine doesn't read your resume — it reconstructs it. Here's what breaks, and how to verify yours before it costs you an interview.</p>
+    </div>
+
+<h2>What actually happens when you hit "submit"</h2>
+<p>When you apply through a company portal, your resume almost never reaches a human first. It lands in an Applicant Tracking System — the software layer that stores, indexes, and ranks applications. The ATS does not read your resume the way you see it. It <em>parses</em> it: extracting text and attempting to sort that text into structured fields — name, contact details, work history, skills, education. Everything downstream, including whether a recruiter ever sees you, depends on that parse being correct.</p>
+
+<h2>Why parsing is harder than it looks</h2>
+<p>A PDF is not a document — it's a drawing. It records where glyphs sit on a page, not which words belong together. The parser has to reconstruct reading order from coordinates, and that's where the trouble starts:</p>
+<ul>
+  <li><strong>Multi-column layouts.</strong> Your eye reads the left column top-to-bottom, then the right. A naive parser reads line-by-line across the full width — interleaving your skills section with your job history into meaningless soup.</li>
+  <li><strong>Tables and text boxes.</strong> Word templates frequently use invisible tables for alignment. Many parsers discard table geometry entirely, scattering your carefully ordered roles.</li>
+  <li><strong>Graphics and icons.</strong> That phone-icon-then-number contact row? Icons carry no text. If your phone number's only label is an icon, some parsers can't tell what it is.</li>
+  <li><strong>Headers and footers.</strong> Some parsers skip them — bad news if your name and contact details live there.</li>
+  <li><strong>Fonts with broken unicode mapping.</strong> Decorative fonts sometimes lack proper character tables; the extracted text becomes garbage glyphs even though the page looks perfect.</li>
+</ul>
+
+<h2>How ranking works after parsing</h2>
+<p>Once parsed, most systems index your resume for keyword search and many score it against the job description. The recruiter searching "kubernetes" finds you only if that word survived the parse into the right field. This is why the same person can be invisible for roles they're perfect for: the skills were in the resume, but the parse scattered them.</p>
+
+<h2>What you can actually control</h2>
+<ul>
+  <li><strong>See your own parse.</strong> This is the step almost nobody does. resume-scan shows you exactly what text extraction pulls from your PDF — the same operation the ATS performs — before you submit anything. If your roles are merged or your contact details are missing there, they're missing for the recruiter too.</li>
+  <li><strong>Prefer single-column layouts for portal applications.</strong> Not because design doesn't matter, but because reading-order ambiguity is the single largest parse failure mode. Strict top-to-bottom order parses correctly in essentially every system.</li>
+  <li><strong>Use real text, not images of text.</strong> Any text inside a graphic is invisible to the parser.</li>
+  <li><strong>Standard section headings.</strong> "Experience", "Education", "Skills" — parsers use these anchors. "My journey" is charming to humans and invisible to machines.</li>
+  <li><strong>Keywords in context, not lists of buzzwords.</strong> Modern ranking increasingly weighs where terms appear. A skill used in an accomplishment sentence carries more signal than the same word in a tag cloud — and unlike a tag cloud, it also survives the interview.</li>
+</ul>
+
+<h2>The honest bottom line</h2>
+<p>ATS software is not intelligent and it's not malicious — it's brittle. You don't beat it with tricks; you beat it by making your resume easy to parse and truthful to rank. The parse-visible approach — checking what extraction actually produces from your file — turns this from superstition into something you can verify in five minutes.</p>
+
+  </div>
+  
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 style="color:#fff">Try it yourself</h2>
+      <p>Free and open-source — desktop app or hosted workspace. Five minutes to your first honest result.</p>
+      <a class="btn" href="https://app.resume-scan.com/signup">Start free</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy.html">Privacy</a> ·
+    <a href="/terms.html">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker.html">ATS resume checker</a> ·
+      <a href="/ai-resume-tailoring.html">AI resume tailoring</a> ·
+      <a href="/open-source-resume-builder.html">Open-source resume builder</a> ·
+      <a href="/resume-scanner.html">Resume scanner</a> ·
+      <a href="/candidate-matching-software.html">Candidate matching</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
