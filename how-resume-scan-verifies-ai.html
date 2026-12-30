@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How resume-scan verifies what the AI says — the evidence layer explained</title>
+<meta name="description" content="Every AI claim in resume-scan is checked against your actual resume before you see it. Here is exactly how the evidence-verification layer works — verbatim grounding, verdict enforcement, and deterministic re-checks." />
+<meta name="keywords" content="how ats works, ats resume parsing, applicant tracking system explained, why ats rejects resumes, ats parse test" />
+<link rel="canonical" href="https://resume-scan.com/how-resume-scan-verifies-ai" /> />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/how-resume-scan-verifies-ai" /> />
+<meta property="og:title" content="How resume-scan verifies what the AI says" /> />
+<meta property="og:description" content="Every AI claim is checked against your actual resume before you see it — verbatim grounding, verdict enforcement, deterministic re-checks." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How ATS Resume Parsing Actually Works — and why resumes get lost | resume-scan" />
+<meta name="twitter:description" content="What applicant tracking systems really do to your resume: how parsing fails on columns, tables and icons, how keyword ranking works, and how to verify your own parse before applying." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+<article>
+<h1>Every AI claim is checked against your actual resume before you see it</h1>
+<p class="lede">AI resume tools share a dirty secret: the model sometimes says things your resume does not support. It invents evidence, inflates matches, and writes confident nonsense — and you ship it to a recruiter. resume-scan is built around a simple rule: <strong>an AI claim you cannot verify is a claim you cannot trust.</strong> This page explains exactly how the verification works, because the mechanism itself is open source and auditable.</p>
+
+<figure style="margin: 32px 0;">
+  <img src="assets/deep-check-verdicts.webp" alt="Deep-check verdicts: each requirement marked as evidenced, partial, or missing — with the exact resume line quoted or the fabrication voided" style="width: 100%; border: 1px solid var(--line); border-radius: 12px;" />
+  <figcaption style="color: var(--mut); font-size: 13px; margin-top: 8px; text-align: center;">Deep-check verdicts on a real scan. The middle row caught the AI citing a line that does not exist in the resume — the verdict was voided.</figcaption>
+</figure>
+
+<h2>The problem: language models are plausible, not truthful</h2>
+<p>Ask any large language model whether a resume matches a requirement and it will give you a confident answer with confident evidence. Sometimes the evidence is real. Sometimes it is a paraphrase presented as a quote. Sometimes it is a fabrication — a line that sounds exactly like something a resume would say, but that appears nowhere in the document.</p>
+<p>This is not a edge case you can prompt away. Smaller, faster models — the kind that make a free product economically possible — do it more often. Every closed-source competitor runs the same class of models and shows you the output raw. You cannot tell which parts are true.</p>
+
+<h2>Layer 1: verbatim grounding</h2>
+<p>When deep-check evaluates a requirement ("5+ years of Go"), the model must cite the exact resume line it is relying on. resume-scan then checks that citation <em>verbatim</em> against the actual document text — normalized for case, punctuation, and Unicode, but otherwise exact. "Go" does not match inside "Django". "C++" does not match "C#". A quote the model invented — even a plausible one — fails the check.</p>
+<p>This sounds obvious. It is not standard practice. Most tools never show you the evidence at all, so there is nothing to check.</p>
+
+<h2>Layer 2: verdict enforcement</h2>
+<p>Here is the part that matters most: <strong>when the evidence fails verification, the verdict is overturned.</strong> If the model said "yes, the resume shows 6 years of Go" but its cited line is not in the document, the verdict flips to <em>missing</em> — and the UI tells you exactly what happened: "The AI cited a line for this — but that line is not in your resume, so the claim was voided."</p>
+<p>Showing the voiding is deliberate. The honest failure is the trust story: you can see the system catch its own AI being wrong. A tool that hides these moments is asking you to trust it blindly.</p>
+
+<h2>Layer 3: deterministic structure repair</h2>
+<p>Verification is not only for deep-check. When you upload a resume, extraction runs two passes in parallel: the model reads it, and a deterministic date-anchored parser (the "spine") segments the experience section independently. When they disagree — when the model merges two employers into one role, or drops a date range — the spine's version wins, and you get a visible warning to review the result. Date formats in every major locale (named months, numeric, year-first east-asian) are covered by a regression matrix in CI.</p>
+
+<h2>Layer 4: deterministic re-checks</h2>
+<p>Deep-check results are cached by a hash of the exact inputs: the resume text, the job description, and the inference identity. Same inputs, same verdicts — instantly, at zero compute cost. Your results do not change because the model had a different day.</p>
+
+<h2>Why we can afford to do this</h2>
+<p>Enforcement costs nothing extra computationally — it is string comparison, not inference. The reason competitors do not ship it is not cost; it is that enforcement requires admitting the model is sometimes wrong, and closed tools are marketed as oracles. resume-scan is open source. The entire mechanism — the grounding check, the verdict flips, the spine — is in the repository, and this page is a description of code you can read.</p>
+<p>We think this is what "AI you can trust" has to mean in practice: not a smarter model, but a system that shows its work and corrects itself in public.</p>
+
+<div class="cta-box">
+  <h2>Try it on your own resume</h2>
+  <p>Upload your resume, scan jobs, and open deep-check on any match. If the AI invents evidence, you will watch it get caught.</p>
+  <a class="btn" href="https://app.resume-scan.com">Try it free — no signup</a>
+</div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker">ATS resume checker</a> ·
+      <a href="/ai-resume-tailoring">AI resume tailoring</a> ·
+      <a href="/how-to-tailor-resume">How to tailor</a> ·
+      <a href="/cover-letter-generator">Cover letters</a> ·
+      <a href="/open-source-resume-builder">Open-source resume builder</a> ·
+      <a href="/free-resume-builder-no-signup">No-signup builder</a> ·
+      <a href="/resume-scanner">Resume scanner</a> ·
+      <a href="/candidate-matching-software">Candidate matching</a> ·
+      <a href="/open-source-ats">Open-source ATS</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
