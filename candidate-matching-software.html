@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Candidate Matching Software with Quoted Evidence | resume-scan</title>
+<meta name="description" content="Match thousands of candidates to job descriptions with verbatim evidence for every requirement. Realtime re-ranking, honest AI, open-source and private by architecture." />
+<meta name="keywords" content="candidate matching software, resume screening software, ai candidate matching, recruitment matching tool, evidence based hiring" />
+<link rel="canonical" href="https://resume-scan.com/candidate-matching-software.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/candidate-matching-software.html" />
+<meta property="og:title" content="Candidate Matching Software with Quoted Evidence | resume-scan" />
+<meta property="og:description" content="Match thousands of candidates to job descriptions with verbatim evidence for every requirement. Realtime re-ranking, honest AI, open-source and private by architecture." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Candidate Matching Software with Quoted Evidence | resume-scan" />
+<meta name="twitter:description" content="Match thousands of candidates to job descriptions with verbatim evidence for every requirement. Realtime re-ranking, honest AI, open-source and private by architecture." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many candidates can it handle?", "acceptedAnswer": {"@type": "Answer", "text": "Validated at 2,000 candidates and 20,000 matches with sub-millisecond re-scoring \u2014 the architecture is built for realtime re-ranking at that scale."}}, {"@type": "Question", "name": "Does it use AI to judge candidates?", "acceptedAnswer": {"@type": "Answer", "text": "The matching is evidence-extraction against your stated requirements, not vibe-scoring. Where AI summarizes the pool, its output is verified against the exact aggregates before being shown."}}, {"@type": "Question", "name": "Where does candidate data go?", "acceptedAnswer": {"@type": "Answer", "text": "Nowhere on desktop \u2014 matching runs locally. The hosted service isolates each workspace in its own container. No third-party AI APIs process candidate resumes."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free \u2014 open-source under EPL-2.0, hosted workspace free on the current tier."}}]}
+</script>
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit.html">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Candidate matching that shows its evidence</h1>
+      <p class="sub">Every requirement quoted verbatim from the resume — or honestly marked unmet. Realtime ranking at scale, private by architecture, open-source.</p>
+    </div>
+
+<h2>The problem with resume screening at scale</h2>
+<p>A single job posting now draws hundreds of applications within days. Reading them all is impossible; keyword-filtering them is crude — the candidate who writes "led a team of six" matches nothing when you filter for "people management", and the one who keyword-stuffs their resume with every technology in your stack floats to the top regardless of whether they ever used any of them.</p>
+<p>Candidate matching software exists to fix this, but most of it inherits the same flaw as the resume-writing AI: it makes confident claims it cannot support. Scores appear without reasons. "92% match" — based on what? When you can't see the evidence, you can't trust the ranking, and you end up re-reading everything anyway.</p>
+
+<h2>Matching with quoted evidence</h2>
+<p>resume-scan takes a different position: <strong>a match score you cannot audit is worse than no score at all.</strong> Every requirement in your job description is checked against every candidate's resume, and the output quotes the exact lines that satisfy each requirement — or states plainly that the requirement is unmet.</p>
+<ul>
+  <li><strong>Requirement coverage matrix.</strong> For each requirement in your JD: which candidates cover it, partially cover it, or miss it — with verbatim quotes as proof. Green means the candidate genuinely wrote it, not that the model thinks they might have.</li>
+  <li><strong>The coverage heatmap.</strong> Is your pool weak, or is your JD unrealistic? When 2,000 candidates all miss the same requirement, the problem is the requirement — the heatmap shows this in seconds instead of after a month of failed sourcing.</li>
+  <li><strong>Realtime at scale.</strong> Validated at 2,000 candidates × 20,000 matches with sub-millisecond re-scoring — paste a JD, adjust a requirement, watch the pool re-rank live.</li>
+  <li><strong>The KPI cockpit.</strong> Score distribution, submission funnel, vendor quality — every number an exact aggregate of matcher and pipeline records, never an estimate.</li>
+  <li><strong>Honest AI narrative.</strong> Ask the AI to summarize your pool in plain language and the output is verified against those exact numbers before it's shown. During testing the model confidently described the wrong score band as the pool's weakest segment — the verification layer caught what a human skimming would have believed.</li>
+</ul>
+
+<h2>Private by architecture</h2>
+<p>Candidate data is even more sensitive than your own resume: you hold it in trust. The desktop app runs matching entirely on your machine — no candidate data touches anyone else's servers, no third-party AI APIs process the resumes. For recruiting teams, the hosted service isolates every workspace in its own container. Either way, the code is open-source and auditable.</p>
+
+<h2>Where it fits</h2>
+<p>Independent recruiters and small agencies who can't justify enterprise ATS pricing. Hiring managers who want evidence rather than a vendor's confidence score. Teams drowning in inbound volume who need defensible shortlists. It's free and open-source — the business model is not your candidate data.</p>
+
+  </div>
+  <section><div class="wrap"><h2>Frequently asked questions</h2><div class="faq-list"><details class="faq-item"><summary>How many candidates can it handle?</summary><p>Validated at 2,000 candidates and 20,000 matches with sub-millisecond re-scoring — the architecture is built for realtime re-ranking at that scale.</p></details><details class="faq-item"><summary>Does it use AI to judge candidates?</summary><p>The matching is evidence-extraction against your stated requirements, not vibe-scoring. Where AI summarizes the pool, its output is verified against the exact aggregates before being shown.</p></details><details class="faq-item"><summary>Where does candidate data go?</summary><p>Nowhere on desktop — matching runs locally. The hosted service isolates each workspace in its own container. No third-party AI APIs process candidate resumes.</p></details><details class="faq-item"><summary>What does it cost?</summary><p>Free — open-source under EPL-2.0, hosted workspace free on the current tier.</p></details></div></div></section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 style="color:#fff">Try it yourself</h2>
+      <p>Free and open-source — desktop app or hosted workspace. Five minutes to your first honest result.</p>
+      <a class="btn" href="https://app.resume-scan.com/signup">Start free</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy.html">Privacy</a> ·
+    <a href="/terms.html">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker.html">ATS resume checker</a> ·
+      <a href="/ai-resume-tailoring.html">AI resume tailoring</a> ·
+      <a href="/open-source-resume-builder.html">Open-source resume builder</a> ·
+      <a href="/resume-scanner.html">Resume scanner</a> ·
+      <a href="/candidate-matching-software.html">Candidate matching</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
