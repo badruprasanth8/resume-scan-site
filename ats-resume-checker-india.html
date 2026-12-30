@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ATS Resume Checker for India — ₹ LPA-aware, free | resume-scan</title>
+<meta name="description" content="ATS resume checking and job scanning built for the Indian market: lakh-denominated salaries, CTC parsing, India-anchored job inventory. Free and open-source." />
+<meta name="keywords" content="ats resume checker india, resume scanner india, ats checker india free, resume scanner for indian jobs, lpa resume tool, india job search tool" />
+<link rel="canonical" href="https://resume-scan.com/ats-resume-checker-india.html" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/ats-resume-checker-india.html" />
+<meta property="og:title" content="ATS Resume Checker for India — ₹ LPA-aware, free | resume-scan" />
+<meta property="og:description" content="ATS resume checking and job scanning built for the Indian market: lakh-denominated salaries, CTC parsing, India-anchored job inventory. Free and open-source." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ATS Resume Checker for India — ₹ LPA-aware, free | resume-scan" />
+<meta name="twitter:description" content="ATS resume checking and job scanning built for the Indian market: lakh-denominated salaries, CTC parsing, India-anchored job inventory. Free and open-source." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it handle Indian salary formats?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 lakhs per annum render natively in \u20b9 format, CTC-style compensation is parsed during extraction, and foreign salaries convert to INR before comparison."}}, {"@type": "Question", "name": "Will it find jobs in India?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning is country-anchored: Indian inventory is prioritized, remote-worldwide roles included when genuinely open to India, and geo-restricted listings (like US-only) are excluded rather than padding your results."}}, {"@type": "Question", "name": "Is it actually free in India?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 open-source desktop app free forever, hosted workspace free on the current tier, no card required."}}, {"@type": "Question", "name": "Does it work for freshers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 thin-resume extraction handles single-role or no-experience profiles, and the ATS guidance applies equally to campus hiring pipelines."}}]}
+</script>
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit.html">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>The ATS resume checker that understands India</h1>
+      <p class="sub">Salaries in lakhs, CTC parsing, India-anchored job scanning — not a dollar-denominated afterthought.</p>
+    </div>
+
+<h2>Why most resume tools underserve Indian job seekers</h2>
+<p>The resume industry is built for the American market. Salary expectations are parsed in dollars, job scanning defaults to US boards, and the advice assumes a hiring culture that isn't yours. If you're a job seeker in Bengaluru, Hyderabad, Pune or Chennai — or anywhere in India — you've felt this: tools that don't understand what a lakh is, can't read your CTC, and scan for jobs in the wrong country entirely.</p>
+<p>resume-scan was built with India as a first-class market, not an afterthought.</p>
+
+<h2>What market-awareness actually means</h2>
+<ul>
+  <li><strong>Salary in lakhs, natively.</strong> Compensation renders in ₹ lakh format — 12 LPA means 12 LPA, not a confusing dollar conversion. When you scan international remote roles, foreign salaries are converted to your currency before comparison so you're comparing like with like.</li>
+  <li><strong>CTC parsing.</strong> Indian resumes write compensation differently — CTC breakdowns, lakhs per annum, sometimes monthly figures. The extraction engine understands these formats when reading your resume.</li>
+  <li><strong>Scanning that respects geography.</strong> Job scanning is anchored to your country: Indian inventory first, remote-worldwide roles when they're genuinely open to India — and "US Only" listings are excluded outright instead of wasting your scan results on jobs you legally can't take.</li>
+  <li><strong>Multiple sources, zero keys.</strong> The scanner aggregates five job-board sources including remote-first inventory with India-eligible positions, with no API keys needed for the core experience.</li>
+</ul>
+
+<h2>The honest-ATS layer still applies</h2>
+<p>Indian hiring — especially at large services companies and GCCs — runs heavily through ATS platforms and recruiter keyword filtering, exactly like the US market. The same rules apply: the parse-visible checker shows you what the screening software actually extracts from your resume, and the trust-shielded AI tailors your real experience to the role without inventing accomplishments you'll be tested on in technical interviews.</p>
+
+<h2>Free means free here too</h2>
+<p>No dollar-denominated subscription, no card required, no paywall at the download button. The desktop app is open-source and free forever; the hosted workspace is free on the current tier. For a market where paying USD 25/month for a resume tool is a genuine financial decision, that matters.</p>
+
+  </div>
+  <section><div class="wrap"><h2>Frequently asked questions</h2><div class="faq-list"><details class="faq-item"><summary>Does it handle Indian salary formats?</summary><p>Yes — lakhs per annum render natively in ₹ format, CTC-style compensation is parsed during extraction, and foreign salaries convert to INR before comparison.</p></details><details class="faq-item"><summary>Will it find jobs in India?</summary><p>Scanning is country-anchored: Indian inventory is prioritized, remote-worldwide roles included when genuinely open to India, and geo-restricted listings (like US-only) are excluded rather than padding your results.</p></details><details class="faq-item"><summary>Is it actually free in India?</summary><p>Yes — open-source desktop app free forever, hosted workspace free on the current tier, no card required.</p></details><details class="faq-item"><summary>Does it work for freshers?</summary><p>Yes — thin-resume extraction handles single-role or no-experience profiles, and the ATS guidance applies equally to campus hiring pipelines.</p></details></div></div></section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 style="color:#fff">Try it yourself</h2>
+      <p>Free and open-source — desktop app or hosted workspace. Five minutes to your first honest result.</p>
+      <a class="btn" href="https://app.resume-scan.com/signup">Start free</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy.html">Privacy</a> ·
+    <a href="/terms.html">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker.html">ATS resume checker</a> ·
+      <a href="/ai-resume-tailoring.html">AI resume tailoring</a> ·
+      <a href="/open-source-resume-builder.html">Open-source resume builder</a> ·
+      <a href="/resume-scanner.html">Resume scanner</a> ·
+      <a href="/candidate-matching-software.html">Candidate matching</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
