@@ -42,4 +42,7 @@
   <url><loc>https://resume-scan.com/ats-resume-checker-germany</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://resume-scan.com/ats-resume-checker-france</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://resume-scan.com/resume-builder-pixel-analysis</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://resume-scan.com/workday-resume-checker</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://resume-scan.com/greenhouse-resume-checker</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://resume-scan.com/lever-resume-checker</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
