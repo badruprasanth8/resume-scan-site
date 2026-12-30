@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How We Score — Published Match & ATS Scoring Methodology</title>
+<meta name="description" content="Every resume-scan score is deterministic code, not opaque AI. Published weights: skills 45%, title 20%, experience 15%, remote 10%, salary 10%. Same inputs, same score — verifiable in open source." />
+<meta name="keywords" content="resume scan scoring, ats score methodology, job match algorithm, transparent resume scoring" />
+<link rel="canonical" href="https://resume-scan.com/how-we-score" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/how-we-score" />
+<meta property="og:title" content="How We Score — Published Match & ATS Scoring Methodology" />
+<meta property="og:description" content="Every resume-scan score is deterministic code, not opaque AI. Published weights: skills 45%, title 20%, experience 15%, remote 10%, salary 10%. Same inputs, same score — verifiable in open source." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How We Score — Published Match & ATS Scoring Methodology" />
+<meta name="twitter:description" content="Every resume-scan score is deterministic code, not opaque AI. Published weights: skills 45%, title 20%, experience 15%, remote 10%, salary 10%. Same inputs, same score — verifiable in open source." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the resume-scan match score AI-generated?", "acceptedAnswer": {"@type": "Answer", "text": "No. Job match scores are computed by deterministic code with published weights (skills 45, title 20, experience fit 15, remote 10, salary 10). No AI model is involved in scoring at all, which is why repeat scans of the same job return identical scores."}}, {"@type": "Question", "name": "Why did my match score change between scans?", "acceptedAnswer": {"@type": "Answer", "text": "Match scores only change when inputs change: the job inventory itself (new postings, expired listings), your profile skills, target roles, salary floor or location preferences. The scoring function itself is fixed deterministic code."}}, {"@type": "Question", "name": "How is the ATS resume score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The ATS score is a deterministic check suite measuring document properties ATS parsers care about: quantified bullets, date coverage, contact completeness, section structure, keyword coverage and length. Every check shows its own verdict and reason in the breakdown panel."}}]}
+</script>
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>How we score — the entire methodology, in the open</h1>
+      <p class="sub">Deterministic code, published weights, verifiable in source. No opaque AI scores.</p>
+    </div>
+
+<p class="lead">Every score resume-scan shows is computed by deterministic code you can read in the open-source repo — not by an opaque AI you have to trust. Same resume, same job, same score. Every time. Here is the entire methodology.</p>
+
+<h2>Job match score (scan results)</h2>
+<p>When a scan returns jobs, each one carries a 0–100 match score computed client-side from exactly five weighted inputs:</p>
+<table class="cmp">
+<tr><th>Input</th><th>Weight</th><th>What it measures</th></tr>
+<tr><td>Skill overlap</td><td>45</td><td>Percentage of the job's extracted required skills that appear in your profile's skill list</td></tr>
+<tr><td>Title overlap</td><td>20</td><td>Token overlap between the job title and your target roles</td></tr>
+<tr><td>Experience fit</td><td>15</td><td>Blend of title overlap and description-vs-profile text similarity (Jaccard)</td></tr>
+<tr><td>Remote fit</td><td>10</td><td>Alignment between the job's work mode and your stated preference and locations</td></tr>
+<tr><td>Salary fit</td><td>10</td><td>Whether the job's salary range meets your stated floor, in your currency after conversion</td></tr>
+</table>
+<p>The formula, verbatim from <code>src/wasm/engine.ts</code>:</p>
+<pre style="background:#0F172A;color:#E2E8F0;padding:14px 18px;border-radius:8px;font-size:13px;overflow-x:auto;">matchScore = (skillPct×45 + titleOverlapPct×20 + expFitPct×15
+            + remoteFit×10 + salaryFitPct×10) / 100</pre>
+<p>The same math runs in WebAssembly or plain JavaScript depending on your device — identical inputs, identical output either way. No AI model is involved in scan scoring at all, which is why it is fast enough to score hundreds of jobs in milliseconds and why it can never drift between runs.</p>
+
+<h2>Ranking and eligibility come before scoring</h2>
+<p>Before scoring, the server-side ranking layer applies hard rules that are also published in source (<code>server/jobs/ranking.mjs</code>):</p>
+<ul>
+<li><strong>Hard exclusion of restricted markets.</strong> A listing marked "US Only" never survives a scan for a user whose declared country is incompatible — not as a penalty, as an exclusion. A job you legally cannot take is not a worse match, it is no match at all.</li>
+<li><strong>Relevance floor.</strong> A zero-relevance job — sharing no title word, skill or location token with what you asked for — is noise leaked by loose board search APIs. When relevant inventory exists, the noise is cut. When nothing relevant exists, thin results stay visible so you can see what the market actually carried.</li>
+<li><strong>Location and market weighting.</strong> Country, preferred locations and currency all shape ordering before any score is computed.</li>
+</ul>
+
+<h2>ATS resume score (document quality)</h2>
+<p>The ATS score on your resume is a separate deterministic check suite (<code>src/lib/atsBreakdown.ts</code>) measuring parse-relevant document properties: quantified impact bullets, date coverage, contact completeness, section structure, keyword coverage, length and more. Every check shows its own pass/warn verdict with the exact reason — you never have to guess why the score moved. Excluded bullets and roles (the include/exclude tailoring feature) do not count toward the score: the score reflects what actually renders, nothing else.</p>
+
+<h2>Where AI is and is not used</h2>
+<table class="cmp">
+<tr><th>Surface</th><th>AI involved?</th><th>Verification</th></tr>
+<tr><td>Job match scores</td><td><strong>No</strong> — pure code</td><td>formula above, in source</td></tr>
+<tr><td>ATS document score</td><td><strong>No</strong> — pure code</td><td>check suite in source</td></tr>
+<tr><td>Resume extraction</td><td>Yes — local model</td><td>deterministic spine re-checks the output structurally; section headers can never become roles, counts must reconcile</td></tr>
+<tr><td>Bullet rewriting / tailoring</td><td>Yes — local model</td><td>fact-guard: every generated claim must trace to your real profile content; unverifiable additions are rejected</td></tr>
+<tr><td>Recruiter-side candidate matching</td><td>Yes — local model</td><td>evidence quotes required: matches must cite the resume lines behind them</td></tr>
+</table>
+
+<h2>Our determinism commitment</h2>
+<ul>
+<li><strong>Same inputs, same score.</strong> Scan scoring and ATS scoring involve no randomness and no model — repeat runs are identical by construction.</li>
+<li><strong>Open in source.</strong> Every formula and weight on this page is linked to the exact file in the public repo. If this page and the code ever disagree, the code is right and the page is a bug — please file it.</li>
+<li><strong>No score-forced upsell.</strong> Scores exist to inform you, not to create upgrade anxiety. There is no paid tier behind any score.</li>
+</ul>
+
+  </div>
+  <section><div class="wrap"><h2>Frequently asked questions</h2><div class="faq-list"><details class="faq-item"><summary>Is the resume-scan match score AI-generated?</summary><p>No. Job match scores are computed by deterministic code with published weights (skills 45, title 20, experience fit 15, remote 10, salary 10). No AI model is involved in scoring at all, which is why repeat scans of the same job return identical scores.</p></details><details class="faq-item"><summary>Why did my match score change between scans?</summary><p>Match scores only change when inputs change: the job inventory itself (new postings, expired listings), your profile skills, target roles, salary floor or location preferences. The scoring function itself is fixed deterministic code.</p></details><details class="faq-item"><summary>How is the ATS resume score calculated?</summary><p>The ATS score is a deterministic check suite measuring document properties ATS parsers care about: quantified bullets, date coverage, contact completeness, section structure, keyword coverage and length. Every check shows its own verdict and reason in the breakdown panel.</p></details></div></div></section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 style="color:#fff">Try it yourself</h2>
+      <p>Free and open-source — desktop app or hosted workspace. Five minutes to your first honest result.</p>
+      <a class="btn" href="https://app.resume-scan.com/signup">Start free</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker">ATS resume checker</a> ·
+      <a href="/ats-resume-checker-india">ATS checker for India</a> ·
+      <a href="/ai-resume-tailoring">AI resume tailoring</a> ·
+      <a href="/open-source-resume-builder">Open-source resume builder</a> ·
+      <a href="/resume-templates">50 templates</a> ·
+      <a href="/resume-scanner">Resume scanner</a> ·
+      <a href="/candidate-matching-software">Candidate matching</a> ·
+      <a href="/how-ats-parsing-works">How ATS parsing works</a> ·
+      <a href="/why-resumes-get-rejected">Why resumes get rejected</a> ·
+      <a href="/compare-teal">vs Teal</a> ·
+      <a href="/compare-rezi">vs Rezi</a> ·
+      <a href="/compare-jobscan">vs Jobscan</a> ·
+      <a href="/compare-zety">vs Zety</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
