@@ -82,6 +82,46 @@
   footer a { color: var(--blue); text-decoration: none; }
   .cols { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
   @media (max-width: 800px) { .grid2, .grid3 { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; } nav .links a:not(.btn) { display: none; } }
+
+  /* ---------- motion: quiet, one-shot, reduced-motion safe ---------- */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal[data-delay="1"] { transition-delay: .08s; }
+  .reveal[data-delay="2"] { transition-delay: .16s; }
+  .reveal[data-delay="3"] { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .kpi b, .shot, .card, .try-card { transition: none !important; animation: none !important; }
+  }
+  .shot { transition: transform .35s ease, box-shadow .35s ease; }
+  .shot:hover { transform: translateY(-4px); box-shadow: 0 18px 50px rgba(15,23,42,.13); }
+  .card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(15,23,42,.08); border-color: #C7D6F5; }
+  .btn { transition: background .2s ease, transform .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  /* ---------- KPI band ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 900px; margin: 56px auto 0; }
+  .kpi { text-align: center; padding: 22px 10px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .kpi b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 13px; color: var(--mut); display: block; margin-top: 6px; line-height: 1.4; }
+  @media (max-width: 800px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+  /* ---------- what-to-try ---------- */
+  .try-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 920px; margin: 0 auto; }
+  .try-card { border: 1px solid var(--line); border-radius: 14px; padding: 24px; background: #fff; text-align: left; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .try-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(15,23,42,.08); border-color: #C7D6F5; }
+  .try-card .step { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: 14px; margin-bottom: 12px; }
+  .try-card h3 { font-size: 16.5px; margin-bottom: 7px; }
+  .try-card p { font-size: 14px; color: var(--mut); line-height: 1.55; }
+  .try-card p b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 800px) { .try-grid { grid-template-columns: 1fr; } }
+  /* hero entrance */
+  .hero h1, .hero p.sub, .hero .cta, .hero .badges { opacity: 0; animation: hero-in .8s cubic-bezier(.22,.61,.36,1) forwards; }
+  .hero p.sub { animation-delay: .12s; }
+  .hero .cta { animation-delay: .24s; }
+  .hero .badges { animation-delay: .36s; }
+  .hero-shot { opacity: 0; animation: hero-in .9s cubic-bezier(.22,.61,.36,1) .45s forwards; }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero h1, .hero p.sub, .hero .cta, .hero .badges, .hero-shot { animation: none !important; opacity: 1 !important; } }
 </style>
 </head>
 <body>
@@ -115,14 +155,20 @@
     <div class="hero-shot">
       <img src="assets/hiring-cockpit-demo.gif" alt="Live demo: the recruiter cockpit matching 2,000 candidates in realtime, with the Trust Shield rejecting a fabricated AI narrative" loading="eager" />
     </div>
+    <div class="kpis">
+      <div class="kpi reveal"><b data-count="120">0</b><span>declarative AI capabilities — each with its own permissions</span></div>
+      <div class="kpi reveal" data-delay="1"><b data-count="50">0</b><span>measured professional templates, PDF parity</span></div>
+      <div class="kpi reveal" data-delay="2"><b data-count="5">0</b><span>public job-board sources scanned per run</span></div>
+      <div class="kpi reveal" data-delay="3"><b data-count="100" data-suffix="%">0</b><span>open source — every line auditable, EPL-2.0</span></div>
+    </div>
   </div>
 </div>
 
 <section class="alt" id="shield">
   <div class="wrap">
-    <h2>Every other AI resume tool can fabricate. Ours verifiably can't.</h2>
+    <h2 class="reveal">Every other AI resume tool can fabricate. Ours verifiably can't.</h2>
     <p class="lede">Before any AI-written explanation reaches your screen, the Trust Shield checks every factual anchor: quotes must appear verbatim in the resume, numbers must come from real inputs, no unevaluated skills, no invented gaps. Anything unverifiable degrades honestly to exact facts — labeled as such.</p>
-    <div class="grid2">
+    <div class="grid2 reveal">
       <div class="shield-demo">
         <div class="row ai">🤖 AI draft: "Strongest coverage is Kubernetes at 80%…"</div>
         <div class="row catch">🛡 Trust Shield: REJECTED — claims Kubernetes is strongest, but actual strongest is React (90%). Numbers borrowed from the wrong metric.</div>
@@ -143,9 +189,9 @@
 
 <section id="jobseekers">
   <div class="wrap">
-    <h2>For job seekers</h2>
+    <h2 class="reveal">For job seekers</h2>
     <p class="lede">Upload your resume, see exactly what automated screening will miss, tailor to each job without inventing experience, and track every application.</p>
-    <div class="grid2">
+    <div class="grid2 reveal">
       <img class="shot" src="assets/profile-editor-ats.png" alt="Profile editor with live ATS scoring" loading="lazy" />
       <div>
         <ul class="feature-list">
@@ -161,14 +207,14 @@
         </ul>
       </div>
     </div>
-    <div class="grid2" style="margin-top:44px">
+    <div class="grid2 reveal" style="margin-top:44px">
       <div>
         <h3 style="font-size:22px;margin-bottom:10px">Gap questions that respect the truth</h3>
         <p style="color:var(--mut);font-size:15px">When a job asks for something your resume doesn't show, we don't paper over it — we ask. Your real answers save to a personal memory bank and get reused in future applications. Nothing is ever claimed that you didn't type yourself.</p>
       </div>
       <img class="shot" src="assets/ai-editor.png" alt="AI Editor with trust-shielded capabilities" loading="lazy" />
     </div>
-    <div class="grid2" style="margin-top:44px">
+    <div class="grid2 reveal" style="margin-top:44px">
       <img class="shot" src="assets/ai-capability-execution.png" alt="AI capability executing live — subagent routing, draft isolation, real-time re-render" loading="lazy" />
       <div>
         <h3 style="font-size:22px;margin-bottom:10px">Watch a capability execute, not a chatbot type</h3>
@@ -185,9 +231,9 @@
 
 <section class="alt" id="recruiters">
   <div class="wrap">
-    <h2>For recruiters</h2>
+    <h2 class="reveal">For recruiters</h2>
     <p class="lede">Paste a JD — the pool is scored before you finish blinking. Upload a resume — it's instantly scored against every open JD. Every score shows the exact resume lines that prove it.</p>
-    <div class="grid2">
+    <div class="grid2 reveal">
       <img class="shot" src="assets/hiring-matches.png" alt="Matches with quoted resume evidence" loading="lazy" />
       <div>
         <ul class="feature-list">
@@ -208,7 +254,7 @@
 
 <section id="compare">
   <div class="wrap">
-    <h2>How it compares</h2>
+    <h2 class="reveal">How it compares</h2>
     <p class="lede">The honest matrix. Where a competitor is better, we say so.</p>
     <table class="compare">
       <tr><th>Capability</th><th>resume-scan</th><th>Jobsuit / Teal / Rezi</th></tr>
@@ -224,9 +270,38 @@
   </div>
 </section>
 
+<section id="try">
+  <div class="wrap" style="text-align:center">
+    <h2 class="reveal">What to try first</h2>
+    <p class="lede">Four things that take under five minutes total — and show you what makes this different.</p>
+    <div class="try-grid">
+      <div class="try-card reveal">
+        <span class="step">1</span>
+        <h3>Upload your real resume</h3>
+        <p>Get the ATS readiness score with <b>exact, fixable findings</b> — not a vague grade. Multi-column PDFs, month-name dates, German/French/Spanish resumes all extract correctly.</p>
+      </div>
+      <div class="try-card reveal" data-delay="1">
+        <span class="step">2</span>
+        <h3>Scan jobs for <em>your</em> market</h3>
+        <p>Set your country and currency, run a scan. Salaries convert before comparison, "US Only" roles stop ranking for India users, and the fit ranking tells you <b>why</b> — with evidence.</p>
+      </div>
+      <div class="try-card reveal" data-delay="2">
+        <span class="step">3</span>
+        <h3>Ask the AI editor to invent experience</h3>
+        <p>Try to get it to claim a job you never had. It will <b>refuse or ask you instead</b> — the Trust Shield degrades anything unverifiable to exact facts, labeled as such. This is the whole point.</p>
+      </div>
+      <div class="try-card reveal" data-delay="3">
+        <span class="step">4</span>
+        <h3>Hiring? Match 2,000 candidates</h3>
+        <p>Paste a JD into the recruiter cockpit and watch matches rank with <b>quoted resume evidence</b> for every claim — live, in realtime, in the demo above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="alt">
   <div class="wrap" style="text-align:center">
-    <h2>Get started in two minutes</h2>
+    <h2 class="reveal">Get started in two minutes</h2>
     <p class="lede">Use it hosted in one click — or self-host: desktop installers for Windows, macOS (Silicon + Intel) and Linux, or <code>docker compose up</code>. No keys, no cloud required.</p>
     <div class="cta" style="display:flex;gap:14px;justify-content:center">
       <a class="btn" href="https://app.resume-scan.com/signup">Try hosted — free</a>
@@ -250,5 +325,49 @@
     <div style="margin-top:8px;color:#94A3B8">open source (EPL-2.0) · local-first on desktop · isolated workspaces hosted</div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // scroll reveal — one-shot, quiet
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  // KPI counters — animate once when visible, skipped under reduced-motion
+  var counters = document.querySelectorAll('.kpi b[data-count]');
+  function animateCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    var start = null, dur = 1100;
+    function tick(ts) {
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + (p === 1 ? suffix : '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { animateCounter(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(function (el) { el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix') || ''); });
+  }
+})();
+</script>
 </body>
 </html>
