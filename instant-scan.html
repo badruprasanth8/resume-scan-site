@@ -79,14 +79,14 @@
   .score-hero { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
   .score-num { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; }
   .kw { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; margin: 3px 4px 3px 0; }
-  .kw.have { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
-  .kw.miss { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+  .kw.have { background: #F1F5F9; color: var(--ink); border: 1px solid var(--line); }
+  .kw.miss { background: #fff; color: #B91C1C; border: 1px solid #FECACA; }
   .masked-zone { position: relative; margin-top: 18px; }
   .masked-content { filter: blur(7px); user-select: none; pointer-events: none; opacity: 0.65; }
   .mask-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
   .mask-overlay .btn { margin-top: 10px; }
   .mask-note { font-size: 13.5px; color: #0F172A; font-weight: 600; background: rgba(255,255,255,0.92); padding: 8px 16px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15,23,42,0.08); max-width: 420px; }
-  .privacy-strip { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px; padding: 8px 12px; margin-top: 12px; }
+  .privacy-strip { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mut); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-top: 12px; background: #fff; }
 </style>
 </head>
 <body>
@@ -225,7 +225,7 @@ document.getElementById('scan-btn').addEventListener('click', () => {
     (new RegExp('\\b' + needle.replace(/\s+/g, '\\s*') + '\\b').test(resume) ? matched : missing).push(t.term);
   }
   const score = terms.length ? Math.round((matched.length / terms.length) * 100) : 0;
-  const color = score >= 70 ? '#047857' : score >= 45 ? '#B45309' : '#B91C1C';
+  const color = score >= 70 ? '#047857' : score >= 45 ? '#0052CC' : '#B91C1C';
   const firstMissing = missing.slice(0, 3);
   const restMissing = missing.slice(3);
   document.getElementById('results').style.display = 'block';
@@ -241,7 +241,7 @@ document.getElementById('scan-btn').addEventListener('click', () => {
       <div style="font-size:13px;font-weight:600;margin:12px 0 4px">present in your resume</div>
       <div>${matched.slice(0, 18).map((t) => `<span class="kw have">${esc(t)}</span>`).join('')}${matched.length > 18 ? `<span class="kw have">+${matched.length - 18} more</span>` : ''}</div>
       <div style="font-size:13px;font-weight:600;margin:14px 0 4px">missing — the gaps the ATS sees</div>
-      <div>${firstMissing.map((t) => `<span class="kw miss">${esc(t)}</span>`).join('') || '<span style="font-size:13px;color:#047857">no major gaps — strong coverage</span>'}</div>
+      <div>${firstMissing.map((t) => `<span class="kw miss">${esc(t)}</span>`).join('') || '<span style="font-size:13px;color:var(--mut)">no major gaps — strong coverage</span>'}</div>
       ${restMissing.length > 0 || true ? `
       <div class="masked-zone">
         <div class="masked-content">
