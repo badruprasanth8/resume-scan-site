@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LazyApply alternative — honest autofill vs volume autofill | resume-scan</title>
+<meta name="description" content="LazyApply and Simplify mass-submit applications; resume-scan fills them honestly. What volume autofill actually costs you, and the open-source alternative that never corrupts an application." />
+<meta name="keywords" content="lazyapply alternative, simplify jobs alternative, lazyapply review, is lazyapply worth it, auto apply to jobs, mass apply job tool" />
+<link rel="canonical" href="https://resume-scan.com/lazyapply-alternative" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/lazyapply-alternative" />
+<meta property="og:title" content="LazyApply alternative — honest autofill vs volume autofill" />
+<meta property="og:description" content="What volume autofill actually costs you, and the open-source alternative that never corrupts an application." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LazyApply alternative — honest autofill vs volume autofill" />
+<meta name="twitter:description" content="What volume autofill actually costs you, and the open-source alternative that never corrupts an application." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<section class="hero">
+  <h1>The LazyApply alternative for people who read what they submit</h1>
+  <p class="sub">Volume autofill bets that more applications beat better applications. Sometimes volume even works — until it corrupts the applications that mattered. Here's the honest comparison.</p>
+</section>
+
+<section>
+<h2>What volume autofill actually does</h2>
+<p>LazyApply, Simplify and similar tools optimize for one metric: applications submitted per hour. To hit it, they fill every field with something — anything — and auto-submit at scale. The problems surface later, where you can't see them:</p>
+<ul>
+<li><strong>Screening questions get guessed.</strong> "Do you require visa sponsorship?" answered wrong doesn't just waste the application — at many companies it blacklists you for future roles.</li>
+<li><strong>Demographic fields get filled with garbage.</strong> Location strings landing in ethnicity dropdowns. These are the fields compliance teams actually audit.</li>
+<li><strong>Phone numbers corrupt on international widgets.</strong> A double country code makes you unreachable — the recruiter who wanted to call simply moves on.</li>
+<li><strong>Employers notice the pattern.</strong> Hundreds of identical instant applications are detectable. Some ATSs already score mass-appliers down.</li>
+</ul>
+</section>
+
+<section>
+<h2>Honest comparison</h2>
+<div class="cmp-wrap">
+<table class="cmp">
+<tr><th></th><th>LazyApply / Simplify</th><th>resume-scan</th></tr>
+<tr><td><strong>Fills fast</strong></td><td class="y">Yes — hundreds/day</td><td class="y">Minutes per application</td></tr>
+<tr><td><strong>Answer accuracy</strong></td><td class="n">Guesses to fill everything</td><td class="y">Fills only verified facts; empties stay empty</td></tr>
+<tr><td><strong>Auto-submits</strong></td><td class="y">Yes — that's the point</td><td class="n">Never. You review, you click</td></tr>
+<tr><td><strong>Demographic self-ID questions</strong></td><td class="n">Filled automatically</td><td class="y">Never touched — yours alone</td></tr>
+<tr><td><strong>Phone widget handling</strong></td><td class="n">Raw text paste</td><td class="y">Native widget API — correct country code</td></tr>
+<tr><td><strong>Embedded iframe forms</strong></td><td class="n">Often missed</td><td class="y">Fills inside the frame</td></tr>
+<tr><td><strong>Learns your answers across applications</strong></td><td class="n">Static templates</td><td class="y">Archetype memory — answer once, replayed everywhere</td></tr>
+<tr><td><strong>Resume attached per application</strong></td><td class="n">Same file everywhere</td><td class="y">Tailored to that exact posting, evidence-bound</td></tr>
+<tr><td><strong>Source auditable</strong></td><td class="n">Closed</td><td class="y">Open-source, line by line</td></tr>
+<tr><td><strong>Price</strong></td><td class="n">Subscription</td><td class="y">Free</td></tr>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Where volume autofill is genuinely tempting</h2>
+<p>Honesty cuts both ways: if you're mass-applying to hundreds of low-stakes listings and treating the job hunt as pure arithmetic, volume tools do what they advertise. Where the model breaks is the application you actually care about — the one at the company you researched, where a corrupted field or a fabricated screening answer costs you the interview you'd have earned. Most candidates can't afford to burn those.</p>
+<p>resume-scans bet is different: five correct applications a day beat fifty corrupted ones — because the five actually get read.</p>
+</section>
+
+<section>
+<h2>What honest autofill feels like</h2>
+<ul>
+<li>Browse jobs the way you already do — the extension scores each posting against your real profile as you look at it.</li>
+<li>One click: the form fills with verified facts — your phone number correct under its country code, dropdowns genuinely committed, the tailored PDF for <em>this</em> posting attached.</li>
+<li>Screening questions you've answered before answer themselves — however the new company reworded them.</li>
+<li>Everything the extension can't answer truthfully is left empty and <em>said so</em> — you type those few answers yourself.</li>
+<li>You read the final form. You click submit.</li>
+</ul>
+<p style="margin-top:18px"><a class="btn" href="https://app.resume-scan.com/signup">Try it free</a> &nbsp; <a class="btn ghost" href="/job-application-autofill">How the fill works</a></p>
+</section>
+
+<div class="cta-band">
+<h2 style="color:#fff">Fewer, better applications</h2>
+<p>Open-source autofill that treats your applications like they matter — because they do.</p>
+<a class="btn" href="https://app.resume-scan.com/signup">Start free</a>
+</div>
+</div>
+
+<footer>
+<div style="margin-top:14px;font-size:13px">More comparisons: <a href="/compare-enhancv">vs Enhancv</a> · <a href="/compare-jobsuit">vs Jobsuit</a> · <a href="/compare-resume-io">vs Resume.io</a> · <a href="/compare-resumeworded">vs ResumeWorded</a> · <a href="/compare-rezi">vs Rezi</a> · <a href="/compare-teal">vs Teal</a> · <a href="/compare-zety">vs Zety</a> · <a href="/compare-resumescanner">vs resumescanner.in</a></div>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker">ATS resume checker</a> ·
+      <a href="/ats-resume-checker-india">ATS checker for India</a> ·
+      <a href="/ai-resume-tailoring">AI resume tailoring</a> ·
+      <a href="/how-to-tailor-resume">How to tailor</a> ·
+      <a href="/cover-letter-generator">Cover letters</a> ·
+      <a href="/open-source-resume-builder">Open-source resume builder</a> ·
+      <a href="/free-resume-builder-no-signup">No-signup builder</a> ·
+      <a href="/resume-templates">50 templates</a> ·
+      <a href="/resume-scanner">Resume scanner</a> ·
+      <a href="/how-ats-parsing-works">How ATS parsing works</a> ·
+      <a href="/why-resumes-get-rejected">Why resumes get rejected</a> ·
+      <a href="/candidate-matching-software">Candidate matching</a> ·
+      <a href="/open-source-ats">Open-source ATS</a> ·
+      <a href="/compare-teal">vs Teal</a> ·
+      <a href="/compare-rezi">vs Rezi</a> ·
+      <a href="/compare-jobscan">vs Jobscan</a> ·
+      <a href="/compare-zety">vs Zety</a> ·
+      <a href="/compare-resume-io">vs Resume.io</a> ·
+      <a href="/compare-resumescanner">vs resumescanner.in</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
