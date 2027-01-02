@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Job Application Autofill — honest autofill that never invents answers | resume-scan</title>
+<meta name="description" content="Autofill job applications on LinkedIn, Greenhouse, Lever and Workday with answers bound to your real resume. Handles embedded forms, phone widgets and stubborn dropdowns. Open-source — you always click submit." />
+<meta name="keywords" content="job application autofill, autofill job applications, job application filler, job application form filler extension, auto fill job applications, workday autofill, greenhouse autofill" />
+<link rel="canonical" href="https://resume-scan.com/job-application-autofill" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/job-application-autofill" />
+<meta property="og:title" content="Job Application Autofill — honest autofill that never invents answers | resume-scan" />
+<meta property="og:description" content="Autofill job applications with answers bound to your real resume. Handles embedded forms, phone widgets and stubborn dropdowns. Open-source — you always click submit." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Job Application Autofill — honest autofill that never invents answers" />
+<meta name="twitter:description" content="Autofill job applications with answers bound to your real resume. Open-source — you always click submit." />
+<meta name="twitter:image" content="https://resume-scan.com/assets/og-card.png" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is it safe to autofill job applications?","acceptedAnswer":{"@type":"Answer","text":"Yes when the tool fills from your real data and leaves the final review to you. resume-scan never auto-submits, never answers demographic self-ID questions, and leaves fields empty rather than guessing — an empty field is a 10-second fix, a wrong field is a corrupted application."}},
+{"@type":"Question","name":"Does it work on Workday and Greenhouse?","acceptedAnswer":{"@type":"Answer","text":"Yes — including embedded iframe forms, intl-tel-input phone widgets with correct country-code handling, react-select dropdowns, and multi-step Workday flows. The fill pauses at each step for your review."}},
+{"@type":"Question","name":"Will autofill hurt my chances with ATS systems?","acceptedAnswer":{"@type":"Answer","text":"ATS systems evaluate the content of your application, not how the form was filled. What hurts candidates is wrong or fabricated answers — which is why resume-scan fills only verified facts from your own resume and leaves the rest blank for you."}}
+]}
+</script>
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<section class="hero">
+  <h1>Job application autofill that can't lie on your applications</h1>
+  <p class="sub">Most autofill tools guess. Ours fills only what's verifiably true from your own resume — and leaves the rest honestly empty. Embedded forms, phone widgets, stubborn dropdowns: handled. You always click submit.</p>
+  <p style="margin-top:22px"><a class="btn" href="https://app.resume-scan.com/signup">Try it free</a> &nbsp; <a class="btn ghost" href="https://github.com/badruprasanth8/resume-scan">Read the source</a></p>
+</section>
+
+<section>
+<h2>The problem with every other autofill</h2>
+<p>Speed-apply tools optimize for volume: fill everything, everywhere, fast. The cost lands on you — a phone number under the wrong country code, a location string in a demographic dropdown, a cover letter that's your profile summary copy-pasted into "why do you want to work here". Recruiters read those as carelessness. Some applications are corrupted before a human ever sees them.</p>
+<p>resume-scans browser extension takes the opposite position: <strong>correctness over coverage</strong>. An empty field is a 10-second task. A wrong field is a corrupted application.</p>
+</section>
+
+<section>
+<h2>What it actually handles — the real web, not the demo web</h2>
+<ul>
+<li><strong>Embedded iframe forms</strong> — companies like Elastic and Databricks embed Greenhouse inside their career pages. Most fillers never see these forms; resume-scan fills inside the frame while keeping its controls where you can reach them.</li>
+<li><strong>International phone widgets</strong> — intl-tel-input splits your number into a country picker and a national-format box. We use the widget's own API, so the picker shows your country and the number round-trips as clean E.164 — never the double country-code corruption other tools produce.</li>
+<li><strong>React-select dropdowns</strong> — hardened components that ignore paste-style filling entirely. The extension types the way you would, character by character, and verifies each selection actually committed before claiming success.</li>
+<li><strong>Typeahead location pickers</strong> — "Whitefield, Bangalore" correctly matches gazetteer entries like "Bangalore, Karnataka, India".</li>
+<li><strong>Multi-step Workday flows</strong> — fill follows you across steps instead of dying on page one.</li>
+</ul>
+</section>
+
+<section>
+<h2>Answer memory: every application makes the next one shorter</h2>
+<p>Screening questions repeat across companies with different wording. "Do you require sponsorship for visa status?" at one company and "Will you now or in the future require company sponsorship?" at another are the same question. resume-scan captures your answers silently as you commit them, recognizes the underlying archetype, and pre-fills the answer next time — however the new company phrased it.</p>
+</section>
+
+<section>
+<h2>What it never does</h2>
+<ul>
+<li><strong>Never auto-submits.</strong> The fill pauses at final review. The submit click is yours, always.</li>
+<li><strong>Never answers demographic self-ID questions.</strong> Race, ethnicity, veteran status, disability, gender — these are yours alone to answer or decline.</li>
+<li><strong>Never invents.</strong> No fabricated yeses on screening questions, no invented years of experience, no generic filler where a real answer belongs. Fields it can't answer truthfully stay empty, and it tells you so.</li>
+<li><strong>Never sprays your profile summary into cover letters.</strong> A copy-pasted summary reads as a non-answer. Cover fields get a tailored note written against the exact posting — or stay empty for you.</li>
+</ul>
+</section>
+
+<section>
+<h2>The resume it attaches is tailored to that exact job</h2>
+<p>When a posting is analyzed, the extension prepares a version of your resume tailored to that specific description — evidence-bound, meaning every claim cites a real line from your verified profile, enforced in code rather than by the model's good intentions. That tailored PDF is what gets attached through the form's own upload widget. One posting, one honest tailored resume.</p>
+</section>
+
+<section>
+<h2>Works where you actually apply</h2>
+<p>LinkedIn, Naukri, Wellfound, Instahyre, Greenhouse, Lever, Workday, Ashby, SmartRecruiters, Workable — plus the self-hosted career pages most tools miss entirely. It's open source: the fill logic is auditable line by line, and the hosted backend is free.</p>
+<p style="margin-top:18px"><a class="btn" href="https://app.resume-scan.com/signup">Start free</a></p>
+</section>
+
+<section>
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+<div class="faq-item"><details><summary>Is it safe to autofill job applications?</summary><p>Yes when the tool fills from your real data and leaves the final review to you. resume-scan never auto-submits, never answers demographic self-ID questions, and leaves fields empty rather than guessing.</p></details></div>
+<div class="faq-item"><details><summary>Does it work on Workday and Greenhouse?</summary><p>Yes — including embedded iframe forms, phone widgets with correct country-code handling, react-select dropdowns, and multi-step Workday flows.</p></details></div>
+<div class="faq-item"><details><summary>Will autofill hurt my chances with ATS systems?</summary><p>ATS systems evaluate content, not how the form was filled. What hurts candidates is wrong or fabricated answers — exactly what correctness-over-coverage prevents.</p></details></div>
+<div class="faq-item"><details><summary>Is it really free?</summary><p>Yes. Open-source under a permissive license, and the hosted version is free. The business model never involves your career data.</p></details></div>
+</div>
+</section>
+
+<div class="cta-band">
+<h2 style="color:#fff">Applications in minutes, not evenings</h2>
+<p>Install the extension, browse jobs the way you already do, review what it fills. You always click submit.</p>
+<a class="btn" href="https://app.resume-scan.com/signup">Try it free</a>
+</div>
+</div>
+
+<footer>
+<div style="margin-top:14px;font-size:13px">More comparisons: <a href="/compare-enhancv">vs Enhancv</a> · <a href="/compare-jobsuit">vs Jobsuit</a> · <a href="/compare-resume-io">vs Resume.io</a> · <a href="/compare-resumeworded">vs ResumeWorded</a> · <a href="/compare-rezi">vs Rezi</a> · <a href="/compare-teal">vs Teal</a> · <a href="/compare-zety">vs Zety</a> · <a href="/compare-resumescanner">vs resumescanner.in</a></div>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker">ATS resume checker</a> ·
+      <a href="/ats-resume-checker-india">ATS checker for India</a> ·
+      <a href="/ai-resume-tailoring">AI resume tailoring</a> ·
+      <a href="/how-to-tailor-resume">How to tailor</a> ·
+      <a href="/cover-letter-generator">Cover letters</a> ·
+      <a href="/open-source-resume-builder">Open-source resume builder</a> ·
+      <a href="/free-resume-builder-no-signup">No-signup builder</a> ·
+      <a href="/resume-templates">50 templates</a> ·
+      <a href="/resume-scanner">Resume scanner</a> ·
+      <a href="/how-ats-parsing-works">How ATS parsing works</a> ·
+      <a href="/why-resumes-get-rejected">Why resumes get rejected</a> ·
+      <a href="/candidate-matching-software">Candidate matching</a> ·
+      <a href="/open-source-ats">Open-source ATS</a> ·
+      <a href="/compare-teal">vs Teal</a> ·
+      <a href="/compare-rezi">vs Rezi</a> ·
+      <a href="/compare-jobscan">vs Jobscan</a> ·
+      <a href="/compare-zety">vs Zety</a> ·
+      <a href="/compare-resume-io">vs Resume.io</a> ·
+      <a href="/compare-resumescanner">vs resumescanner.in</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
