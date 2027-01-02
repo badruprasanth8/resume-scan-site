@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>resume-scan vs 1MillionResume — honest comparison | resume-scan</title>
+<meta name="description" content="resume-scan vs 1MillionResume — honest comparison: free open-source resume workspace with application autofill vs scan-and-report scoring. Where 1MillionResume genuinely wins." />
+<meta name="keywords" content="1millionresume alternative, free ats checker comparison, instant ats score" />
+<link rel="canonical" href="https://resume-scan.com/compare-onemillionresume" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/compare-onemillionresume" />
+<meta property="og:title" content="resume-scan vs 1MillionResume — honest comparison | resume-scan" />
+<meta property="og:description" content="resume-scan vs 1MillionResume — honest comparison: free open-source resume workspace with application autofill vs scan-and-report scoring. Where 1MillionResume genuinely wins." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is resume-scan really free compared to 1MillionResume?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 open-source (EPL-2.0) with a free hosted tier. The cost structure is different by design: your data lives on your machine, so there is no server bill to charge you for."}}, {"@type": "Question", "name": "Can 1MillionResume fill out job applications for me?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 scan-and-report tools end at the score. resume-scan's browser extension walks real Workday, Greenhouse and Lever forms, filling what it can verify and flagging what it cannot rather than guessing."}}, {"@type": "Question", "name": "Which is more honest about AI rewrites?", "acceptedAnswer": {"@type": "Answer", "text": "resume-scan is structurally grounded: the editor can only rearrange and tighten facts you verified \u2014 it cannot invent metrics or employers. General AI tools, chatbots included, will fabricate plausible-sounding history when asked to strengthen a resume."}}, {"@type": "Question", "name": "What if I just need a quick score once?", "acceptedAnswer": {"@type": "Answer", "text": "1MillionResume is genuinely fine for a one-off scan \u2014 that is what it is built for. The workspace matters when you are running a real search: dozens of postings, forms, follow-ups, and outcomes."}}]}
+</script>
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>resume-scan vs 1MillionResume — the honest version</h1>
+      <p class="sub">Both look at your resume against the job. One is a score you read and leave — the other is a workspace that carries you through the whole application.</p>
+    </div>
+
+<h2>1MillionResume's strength: free scoring plus templates in one place</h2>
+<p>1MillionResume combines a free ATS score check with a template library — the two most common things job seekers look for in one visit. The template-plus-score combination is convenient, and the free tier is usable rather than decorative.</p>
+
+<h2>What a scan-and-report tool structurally can't do</h2>
+<p>The scan is the first five minutes of a job application, not the application. After the score, the actual work starts: tailoring without lying, filling the employer's form correctly, tracking what happened. This is where the categories diverge — not as a matter of feature count but of what the tool is <em>for</em>.</p>
+<div class="cmp-wrap"><table class="cmp"><thead><tr><th></th><th>1MillionResume</th><th>resume-scan</th></tr></thead><tbody>
+<tr><td>ATS keyword match scoring</td><td class="y">✓</td><td class="y">✓ free, unlimited</td></tr>
+<tr><td>PDF parse simulation — what the machine actually extracts</td><td>partial</td><td class="y">✓ Taleo/Workday/iCIMS-class parsing</td></tr>
+<tr><td>AI tailoring that cannot invent facts</td><td class="n">—</td><td class="y">✓ verified-fact grounding, structurally enforced</td></tr>
+<tr><td>Live job inventory matched to your profile</td><td class="n">—</td><td class="y">✓ Greenhouse / Workday / Lever / Jooble scans</td></tr>
+<tr><td>Application form autofill in the browser</td><td class="n">—</td><td class="y">✓ extension walks real Workday/Greenhouse forms</td></tr>
+<tr><td>Answer memory across applications</td><td class="n">—</td><td class="y">✓ screening answers compound</td></tr>
+<tr><td>Pipeline tracking + closed-posting detection</td><td class="n">—</td><td class="y">✓</td></tr>
+<tr><td>Runs locally / open source / auditable</td><td class="n">—</td><td class="y">✓ EPL-2.0</td></tr>
+<tr><td>Salary in lakhs, India-native inventory</td><td class="n">—</td><td class="y">✓</td></tr>
+<tr><td>Price for the full workflow</td><td>metered/subscription</td><td class="y">free</td></tr>
+</tbody></table></div>
+
+<h2>Where 1MillionResume genuinely wins</h2>
+<p>Templates plus instant scoring under one roof is real convenience, and the free tier genuinely functions. The deeper issue is shared with the whole builder category: template aesthetics are not ATS safety — parsing is — and the workflow stops where the application begins. No memory, no forms, no tracking, and no way to verify the AI never invents your history.</p>
+
+<h2>The honesty difference, concretely</h2>
+<p>Every AI resume tool will happily make you sound stronger. Ask any of them — or Gemini, or ChatGPT — to "improve" a bullet and you'll get back metrics you never measured, tools you never used, sometimes employers you never worked for. It reads beautifully. It also detonates in the first interview question that probes it. resume-scan is built on the opposite bet: the editor can only rearrange, tighten, and emphasize what you've verified as true. When it can't improve something honestly, it says so — an empty field is a ten-second task, a wrong field is a corrupted application.</p>
+
+<div class="faq-list">
+<details class="faq-item"><summary>Is resume-scan really free compared to 1MillionResume?</summary><p>Yes — open-source (EPL-2.0) with a free hosted tier. The cost structure is different by design: your data lives on your machine, so there is no server bill to charge you for.</p></details><details class="faq-item"><summary>Can 1MillionResume fill out job applications for me?</summary><p>No — scan-and-report tools end at the score. resume-scan's browser extension walks real Workday, Greenhouse and Lever forms, filling what it can verify and flagging what it cannot rather than guessing.</p></details><details class="faq-item"><summary>Which is more honest about AI rewrites?</summary><p>resume-scan is structurally grounded: the editor can only rearrange and tighten facts you verified — it cannot invent metrics or employers. General AI tools, chatbots included, will fabricate plausible-sounding history when asked to strengthen a resume.</p></details><details class="faq-item"><summary>What if I just need a quick score once?</summary><p>1MillionResume is genuinely fine for a one-off scan — that is what it is built for. The workspace matters when you are running a real search: dozens of postings, forms, follow-ups, and outcomes.</p></details>
+</div>
+
+    <div class="cta-band">
+      <h2 style="color:#fff">Try the workspace, free</h2>
+      <p>Open-source, private by architecture, free because there's no server bill for your data.</p>
+      <a class="btn" href="https://app.resume-scan.com/signup">Try hosted — no card</a>
+      <p style="margin-top:12px;font-size:13px"><a href="/compare-jobscan" style="color:#93C5FD">vs Jobscan</a> · <a href="/compare-resumeworded" style="color:#93C5FD">vs ResumeWorded</a> · <a href="/how-we-score" style="color:#93C5FD">how scoring works</a></p>
+    </div>
+  </div>
+</main>
+<footer>
+<div style="margin-top:14px;font-size:13px">More comparisons: <a href="/compare-enhancv">vs Enhancv</a> · <a href="/compare-jobscan">vs Jobscan</a> · <a href="/compare-jobsuit">vs Jobsuit</a> · <a href="/compare-resume-io">vs Resume.io</a> · <a href="/compare-rezi">vs Rezi</a> · <a href="/compare-teal">vs Teal</a> · <a href="/compare-zety">vs Zety</a> · <a href="/compare-resumescanner">vs resumescanner.in</a></div>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker">ATS resume checker</a> ·
+      <a href="/ats-resume-checker-india">ATS checker for India</a> ·
+      <a href="/ai-resume-tailoring">AI resume tailoring</a> ·
+      <a href="/how-to-tailor-resume">How to tailor</a> ·
+      <a href="/cover-letter-generator">Cover letters</a> ·
+      <a href="/open-source-resume-builder">Open-source resume builder</a> ·
+      <a href="/free-resume-builder-no-signup">No-signup builder</a> ·
+      <a href="/resume-templates">50 templates</a> ·
+      <a href="/resume-scanner">Resume scanner</a> ·
+      <a href="/how-ats-parsing-works">How ATS parsing works</a> ·
+      <a href="/why-resumes-get-rejected">Why resumes get rejected</a> ·
+      <a href="/candidate-matching-software">Candidate matching</a> ·
+      <a href="/open-source-ats">Open-source ATS</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
