@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="fadeslide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0052CC" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#0052CC" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="380" rx="16" fill="#F8FAFC"/>
+  <text x="40" y="48" font-size="20" font-weight="800" fill="#0F172A">What the machine does to your resume</text>
+  <text x="40" y="72" font-size="13" fill="#475569">Before any human reads a word — the four gates every application passes</text>
+
+  <!-- stage boxes -->
+  <g>
+    <rect x="40" y="100" width="150" height="64" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="115" y="127" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="middle">1. Parse</text>
+    <text x="115" y="147" font-size="11" fill="#475569" text-anchor="middle">PDF → raw text</text>
+  </g>
+  <g>
+    <rect x="220" y="100" width="150" height="64" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="295" y="127" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="middle">2. Extract</text>
+    <text x="295" y="147" font-size="11" fill="#475569" text-anchor="middle">fields, dates, skills</text>
+  </g>
+  <g>
+    <rect x="400" y="100" width="150" height="64" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="475" y="127" font-size="13.5" font-weight="700" fill="#0F172A" text-anchor="middle">3. Match</text>
+    <text x="475" y="147" font-size="11" fill="#475569" text-anchor="middle">keywords vs posting</text>
+  </g>
+  <g>
+    <rect x="580" y="100" width="140" height="64" rx="10" fill="#0052CC"/>
+    <text x="650" y="127" font-size="13.5" font-weight="700" fill="#fff" text-anchor="middle">4. Rank</text>
+    <text x="650" y="147" font-size="11" fill="#C7D6F5" text-anchor="middle">score → shortlist</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#94A3B8" stroke-width="2" fill="none">
+    <line x1="192" y1="132" x2="216" y2="132"/><path d="M212 127 l6 5 -6 5" fill="none"/>
+    <line x1="372" y1="132" x2="396" y2="132"/><path d="M392 127 l6 5 -6 5" fill="none"/>
+    <line x1="552" y1="132" x2="576" y2="132"/><path d="M572 127 l6 5 -6 5" fill="none"/>
+  </g>
+
+  <!-- funnel bars -->
+  <text x="40" y="205" font-size="13" font-weight="700" fill="#475569" letter-spacing="1">WHERE APPLICATIONS DIE</text>
+  <g font-size="12.5">
+    <rect x="40" y="218" width="600" height="26" rx="6" fill="url(#fadeslide)" opacity="1"/>
+    <text x="52" y="236" fill="#fff" font-weight="600">100 applications enter</text>
+    <rect x="40" y="254" width="330" height="26" rx="6" fill="#0052CC" opacity="0.55"/>
+    <text x="52" y="272" fill="#fff" font-weight="600">~25 survive keyword matching</text>
+    <rect x="40" y="290" width="150" height="26" rx="6" fill="#0052CC" opacity="0.3"/>
+    <text x="52" y="308" fill="#0F172A" font-weight="600">~5 reach a human</text>
+  </g>
+
+  <!-- callout -->
+  <g>
+    <rect x="430" y="240" width="290" height="92" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="446" y="266" font-size="12" font-weight="700" fill="#B91C1C">THE INVISIBLE FAILURE</text>
+    <text x="446" y="286" font-size="11.5" fill="#475569">A two-column layout, a missing keyword,</text>
+    <text x="446" y="302" font-size="11.5" fill="#475569">an image-based PDF — any of them ends it</text>
+    <text x="446" y="318" font-size="11.5" fill="#475569">at gate 1, silently. You never find out.</text>
+  </g>
+</svg>

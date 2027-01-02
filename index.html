@@ -156,6 +156,10 @@
   .hero-shot { opacity: 0; animation: hero-in .9s cubic-bezier(.22,.61,.36,1) .45s forwards; }
   @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .hero h1, .hero p.sub, .hero .cta, .hero .badges, .hero-shot { animation: none !important; opacity: 1 !important; } }
+  .infogrid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
+  .infogrid figure { margin: 0; }
+  .infogrid img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 4px 24px rgba(15,23,42,.06); }
+  @media (min-width: 900px) { .infogrid { grid-template-columns: 1fr 1fr; } }
 </style>
 <script type="application/ld+json">
 {
@@ -298,6 +302,16 @@
           <li>This isn't a claim — it's 70+ automated validation tests</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="visuals">
+  <div class="wrap">
+    <h2 class="reveal">See what the machine sees</h2>
+    <div class="infogrid">
+      <figure class="reveal"><img src="/assets/infographics/ats-funnel.svg" alt="The four ATS gates — parse, extract, match, rank — and where applications die" loading="lazy"/></figure>
+      <figure class="reveal"><img src="/assets/infographics/workflow-loop.svg" alt="The compounding workflow — scan, tailor, fill, track, with memory at the center" loading="lazy"/></figure>
     </div>
   </div>
 </section>

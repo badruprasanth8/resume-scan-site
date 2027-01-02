@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+  <rect width="760" height="340" rx="16" fill="#F8FAFC"/>
+  <text x="40" y="48" font-size="20" font-weight="800" fill="#0F172A">You see a resume. The machine sees this.</text>
+  <text x="40" y="72" font-size="13" fill="#475569">The parse-failure gap nobody warns you about — until you scan for it</text>
+
+  <!-- left: human view -->
+  <rect x="40" y="95" width="320" height="215" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="60" y="122" font-size="12" font-weight="700" fill="#047857">WHAT YOU DESIGNED</text>
+  <rect x="60" y="135" width="130" height="155" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="200" y="135" width="140" height="155" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g fill="#94A3B8">
+    <rect x="68" y="145" width="90" height="5" rx="2"/><rect x="68" y="156" width="110" height="4" rx="2"/><rect x="68" y="165" width="105" height="4" rx="2"/><rect x="68" y="174" width="80" height="4" rx="2"/>
+    <rect x="208" y="145" width="95" height="5" rx="2"/><rect x="208" y="156" width="115" height="4" rx="2"/><rect x="208" y="165" width="100" height="4" rx="2"/><rect x="208" y="174" width="70" height="4" rx="2"/>
+    <rect x="68" y="200" width="100" height="4" rx="2"/><rect x="68" y="209" width="110" height="4" rx="2"/><rect x="208" y="200" width="90" height="4" rx="2"/><rect x="208" y="209" width="105" height="4" rx="2"/>
+    <rect x="68" y="240" width="85" height="4" rx="2"/><rect x="208" y="240" width="95" height="4" rx="2"/>
+  </g>
+  <text x="200" y="303" font-size="11" fill="#475569" text-anchor="middle">two columns, styled, readable</text>
+
+  <!-- right: machine view -->
+  <rect x="400" y="95" width="320" height="215" rx="10" fill="#fff" stroke="#FECACA" stroke-width="1.5"/>
+  <text x="420" y="122" font-size="12" font-weight="700" fill="#B91C1C">WHAT THE ATS EXTRACTS</text>
+  <g font-size="10.5" fill="#475569" font-family="ui-monospace, monospace">
+    <text x="420" y="150">Badru Pra cloud archit kubernetes</text>
+    <text x="420" y="168">santh ecture 15 years terrafor</text>
+    <text x="420" y="186">m azure syste mentoring st</text>
+    <text x="420" y="204">akeholder m design microserv</text>
+    <text x="420" y="222">anagement ices java pytho</text>
+    <text x="420" y="240" fill="#B91C1C">n ci cd [date range unparsed]</text>
+    <text x="420" y="258" fill="#B91C1C">[employer field empty]</text>
+    <text x="420" y="276" fill="#B91C1C">[education section lost]</text>
+  </g>
+  <text x="560" y="303" font-size="11" fill="#B91C1C" text-anchor="middle" font-weight="600">interleaved columns, broken fields</text>
+</svg>

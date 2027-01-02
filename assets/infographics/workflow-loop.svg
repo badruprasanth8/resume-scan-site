@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif">
+  <rect width="760" height="400" rx="16" fill="#F8FAFC"/>
+  <text x="40" y="48" font-size="20" font-weight="800" fill="#0F172A">The compounding workflow</text>
+  <text x="40" y="72" font-size="13" fill="#475569">Every application teaches the system — the next one starts shorter</text>
+
+  <!-- circular loop: 4 nodes -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="300" y="95" width="160" height="52" rx="10" fill="#0052CC"/>
+    <text x="380" y="126" fill="#fff">Scan live inventory</text>
+    <rect x="525" y="215" width="170" height="52" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="610" y="246" fill="#0F172A">Tailor, verified-truth</text>
+    <rect x="300" y="325" width="160" height="52" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="380" y="356" fill="#0F172A">Fill the application</text>
+    <rect x="65" y="215" width="170" height="52" rx="10" fill="#fff" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="150" y="246" fill="#0F172A">Track the outcome</text>
+  </g>
+  <!-- loop arrows -->
+  <g stroke="#0052CC" stroke-width="2.5" fill="none" opacity="0.65">
+    <path d="M 470 130 C 540 140 590 170 605 210"/>
+    <path d="M 600 215 l 8 -6 -2 10" fill="#0052CC" stroke="none"/>
+    <path d="M 610 270 C 590 320 540 345 465 352"/>
+    <path d="M 470 344 l -8 8 12 2" fill="#0052CC" stroke="none"/>
+    <path d="M 295 352 C 210 345 160 320 152 270"/>
+    <path d="M 160 272 l -8 6 2 -10" fill="#0052CC" stroke="none"/>
+    <path d="M 150 210 C 165 165 220 140 295 130"/>
+    <path d="M 292 138 l 8 -8 -12 -2" fill="#0052CC" stroke="none"/>
+  </g>
+  <!-- center learning note -->
+  <circle cx="380" cy="240" r="56" fill="#EBF4FF" stroke="#0052CC" stroke-width="1.5" opacity="0.9"/>
+  <text x="380" y="232" font-size="11.5" font-weight="700" fill="#0052CC" text-anchor="middle">memory</text>
+  <text x="380" y="248" font-size="10.5" fill="#0747A6" text-anchor="middle">answers, outcomes</text>
+  <text x="380" y="261" font-size="10.5" fill="#0747A6" text-anchor="middle">compound</text>
+</svg>
