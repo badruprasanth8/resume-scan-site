@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Instant ATS Resume Scan — free, no signup, runs in your browser</title>
+<meta name="description" content="Paste your resume and the job description — instant keyword-gap score in your browser, never uploaded. The first gaps free; sign in to unlock the full workspace." />
+<meta name="keywords" content="instant ats scan, free resume scan no signup, ats score checker online, keyword gap analysis, resume scan free" />
+<link rel="canonical" href="https://resume-scan.com/instant-scan" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://resume-scan.com/instant-scan" />
+<meta property="og:title" content="Instant ATS Resume Scan — free, no signup, runs in your browser" />
+<meta property="og:description" content="Paste your resume and the job description — instant keyword-gap score in your browser, never uploaded. The first gaps free; sign in to unlock the full workspace." />
+<meta property="og:image" content="https://resume-scan.com/assets/og-card.png" />
+<meta property="og:site_name" content="resume-scan" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the instant scan really private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 the scoring runs entirely in your browser with JavaScript. Your resume text never leaves your device; there is no server call with your data."}}, {"@type": "Question", "name": "What does the full workspace add?", "acceptedAnswer": {"@type": "Answer", "text": "ATS parse simulation of your actual PDF, live job inventory matched to you, tailoring that cannot invent facts, application form autofill, and pipeline tracking."}}]}
+</script>
+<style>
+  :root { --blue: #0052CC; --blue-dark: #0747A6; --ink: #0F172A; --mut: #475569; --line: #E2E8F0; --bg: #F8FAFC; --green: #047857; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  img, video { max-width: 100%; height: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; text-decoration: none; color: var(--ink); }
+  nav .brand img { width: 28px; height: 28px; }
+  nav .links a { margin-left: 22px; color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 500; }
+  nav .links a.btn { color: #fff; background: var(--blue); padding: 9px 18px; border-radius: 8px; margin-left: 18px; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .btn:hover { background: var(--blue-dark); }
+  .btn.ghost { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 { font-size: 42px; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .hero p.sub { font-size: 18px; color: var(--mut); max-width: 680px; }
+  section { padding: 36px 0; }
+  h2 { font-size: 27px; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin-bottom: 14px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  ul { margin: 0 0 14px 20px; color: var(--mut); font-size: 15.5px; line-height: 1.65; }
+  li { margin-bottom: 6px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin: 40px 0; }
+  .cta-band p { color: #94A3B8; }
+  .cta-band .btn { margin-top: 10px; }
+  strong { color: var(--ink); }
+  .faq-list { max-width: 760px; }
+  .faq-item { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 10px; }
+  .faq-item summary { cursor: pointer; padding: 16px 20px; font-weight: 600; font-size: 15px; list-style: none; min-height: 44px; }
+  .faq-item p { padding: 0 20px 16px; font-size: 14.5px; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 18px 0; }
+  table.cmp th, table.cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.cmp th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  td.y { color: var(--green); font-weight: 600; }
+  td.n { color: #94A3B8; }
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--mut); font-size: 13.5px; text-align: center; }
+  footer a { color: var(--blue); text-decoration: none; }
+  @media (max-width: 800px) {
+    .hero h1 { font-size: 32px; }
+    .hero { padding: 44px 0 28px; }
+    nav .links a:not(.btn) { display: none; }
+    .wrap { padding: 0 16px; }
+    .cta-band { padding: 28px 20px; }
+    footer a { display: inline-block; padding: 8px 4px; }
+    table.cmp { min-width: 520px; }
+  }
+</style>
+<style>
+  .scan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+  @media (max-width: 700px) { .scan-grid { grid-template-columns: 1fr; } }
+  .scan-grid label { font-size: 13px; font-weight: 600; color: #334155; display: block; margin-bottom: 5px; }
+  .scan-grid textarea { width: 100%; min-height: 170px; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 12px; font-size: 13.5px; font-family: inherit; box-sizing: border-box; resize: vertical; }
+  .scan-grid textarea:focus { outline: none; border-color: #0052CC; }
+  .drop-hint { font-size: 12px; color: #64748B; margin-top: 4px; }
+  #scan-btn { width: 100%; padding: 15px; font-size: 16px; border: 0; cursor: pointer; }
+  .result-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; padding: 26px; margin-top: 22px; }
+  .score-hero { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
+  .score-num { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; }
+  .kw { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; margin: 3px 4px 3px 0; }
+  .kw.have { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .kw.miss { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+  .masked-zone { position: relative; margin-top: 18px; }
+  .masked-content { filter: blur(7px); user-select: none; pointer-events: none; opacity: 0.65; }
+  .mask-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+  .mask-overlay .btn { margin-top: 10px; }
+  .mask-note { font-size: 13.5px; color: #0F172A; font-weight: 600; background: rgba(255,255,255,0.92); padding: 8px 16px; border-radius: 10px; box-shadow: 0 2px 12px rgba(15,23,42,0.08); max-width: 420px; }
+  .privacy-strip { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #047857; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px; padding: 8px 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/"><img src="assets/resume-scan-logo.svg" alt="resume-scan logo" />resume-scan</a>
+  <div class="links">
+    <a href="/">Home</a>
+    <a href="/compare-jobsuit">Compare</a>
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a>
+    <a class="btn" href="https://app.resume-scan.com/signup">Try hosted</a>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Instant ATS scan — free, no signup</h1>
+      <p class="sub">Paste your resume and the job description. The keyword-gap score runs entirely in your browser — nothing is uploaded, nothing is stored, nothing trains on your career.</p>
+    </div>
+
+    <div class="scan-grid">
+      <div>
+        <label for="resume-text">Your resume (paste text)</label>
+        <textarea id="resume-text" placeholder="Paste the text of your resume here… or drop a PDF below"></textarea>
+        <div class="drop-hint">Have the PDF? <input type="file" id="pdf-input" accept=".pdf,application/pdf" style="font-size:12px" /> — text is extracted locally, in this tab.</div>
+      </div>
+      <div>
+        <label for="jd-text">The job description</label>
+        <textarea id="jd-text" placeholder="Paste the full job description from the posting…"></textarea>
+        <div class="drop-hint">Copy the entire posting — requirements, responsibilities, everything.</div>
+      </div>
+    </div>
+    <button id="scan-btn" class="btn">Scan now — in this browser</button>
+    <div class="privacy-strip">🔒 Zero upload: scoring is pure JavaScript in this tab. Close it and nothing remains anywhere.</div>
+
+    <div id="results" style="display:none"></div>
+
+    <h2 style="margin-top:44px">What the scan measures</h2>
+    <p>ATS screening ranks your application by term overlap between the posting and your resume — exact and near-exact keyword matches, weighted toward the requirement language. This instant scan reproduces that core arithmetic honestly: the terms the posting emphasizes, which ones your resume carries, and which are missing. It is the first five minutes of the real workflow — the full workspace then simulates how the ATS parses your actual PDF, scans live job inventory against you, tailors without inventing facts, fills the application forms, and tracks outcomes.</p>
+  </div>
+</main>
+<footer>
+<div style="margin-top:14px;font-size:13px">More comparisons: <a href="/compare-enhancv">vs Enhancv</a> · <a href="/compare-jobsuit">vs Jobsuit</a> · <a href="/compare-resume-io">vs Resume.io</a> · <a href="/compare-resumeworded">vs ResumeWorded</a> · <a href="/compare-rezi">vs Rezi</a> · <a href="/compare-teal">vs Teal</a> · <a href="/compare-zety">vs Zety</a> · <a href="/compare-resumescanner">vs resumescanner.in</a></div>
+  <div class="wrap">
+    <a href="/">resume-scan</a> — open-source, local-first. ·
+    <a href="https://github.com/badruprasanth8/resume-scan">GitHub</a> ·
+    <a href="/privacy">Privacy</a> ·
+    <a href="/terms">Terms</a>
+    <div style="margin-top:14px;font-size:13px;color:#64748B">
+      <strong style="color:#0F172A">Guides:</strong>
+      <a href="/ats-resume-checker">ATS resume checker</a> ·
+      <a href="/ats-resume-checker-india">ATS checker for India</a> ·
+      <a href="/ai-resume-tailoring">AI resume tailoring</a> ·
+      <a href="/how-to-tailor-resume">How to tailor</a> ·
+      <a href="/cover-letter-generator">Cover letters</a> ·
+      <a href="/open-source-resume-builder">Open-source resume builder</a> ·
+      <a href="/free-resume-builder-no-signup">No-signup builder</a> ·
+      <a href="/resume-templates">50 templates</a> ·
+      <a href="/resume-scanner">Resume scanner</a> ·
+      <a href="/how-ats-parsing-works">How ATS parsing works</a> ·
+      <a href="/why-resumes-get-rejected">Why resumes get rejected</a> ·
+      <a href="/candidate-matching-software">Candidate matching</a> ·
+      <a href="/open-source-ats">Open-source ATS</a> ·
+      <a href="/compare-teal">vs Teal</a> ·
+      <a href="/compare-rezi">vs Rezi</a> ·
+      <a href="/compare-jobscan">vs Jobscan</a> ·
+      <a href="/compare-zety">vs Zety</a> ·
+      <a href="/compare-resume-io">vs Resume.io</a> ·
+      <a href="/compare-resumescanner">vs resumescanner.in</a>
+    </div>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const STOP = new Set(('a,an,the,and,or,of,to,in,for,on,with,at,by,from,as,is,are,was,were,be,been,being,have,has,had,do,does,did,will,would,should,could,may,might,must,can,shall,that,this,these,those,it,its,you,your,we,our,they,their,he,she,his,her,not,no,but,if,then,than,so,such,into,over,under,more,most,other,some,any,each,all,both,per,via,within,across,including,include,includes,using,use,used,work,working,worked,team,teams,role,job,years,year,experience,experienced,ability,strong,skills,skill,knowledge,plus,etc,like,also,well,required,requirements,preferred,qualifications,responsibilities,about,us,our,we,company,who,what,when,where,why,how,new,one,two,three,every,day,youll,youre,dont,doesnt,isnt,arent,help,helping,make,made,build,building,built,get,got,take,taking,join,looking,love,passionate,excited,opportunity,candidate,ideal,position,description,benefits,salary,location,remote,hybrid,onsite,time,full,part,type,employment,apply,application,equal,employer,diversity,accommodation,based,related,relevant,field,degree,bachelor,master,phd,minimum,least,proven,demonstrated,excellent,written,verbal,communication,environment,fast-paced,business,product,products,service,services,customer,customers,client,clients,user,users,people,person,group,department,organization,organizational,level,senior,junior,lead,manager,management,individual,contributor').split(','));
+function tokenize(text) {
+  return (text.toLowerCase().match(/[a-z][a-z0-9+#.\-]*/g) ?? []).filter((t) => t.length > 1 && !STOP.has(t));
+}
+function keyTerms(jd) {
+  // bigrams first (machine learning, ci cd, system design) then weighted unigrams
+  const tokens = tokenize(jd);
+  const uni = new Map();
+  for (const t of tokens) uni.set(t, (uni.get(t) ?? 0) + 1);
+  const bi = new Map();
+  for (let i = 0; i < tokens.length - 1; i++) {
+    const g = tokens[i] + ' ' + tokens[i + 1];
+    bi.set(g, (bi.get(g) ?? 0) + 1);
+  }
+  const terms = [];
+  for (const [t, n] of uni) if (n >= 1 && t.length > 2) terms.push({ term: t, weight: n + (t.length > 6 ? 0.5 : 0) });
+  const seenBigram = new Set();
+  for (const [g, n] of bi) {
+    if (n < 2) continue;
+    const sorted = g.split(' ').sort().join(' ');
+    if (seenBigram.has(sorted)) continue;
+    seenBigram.add(sorted);
+    terms.push({ term: g, weight: n * 1.8 });
+  }
+  terms.sort((a, b) => b.weight - a.weight);
+  // dedupe unigrams already inside a strong bigram
+  const bigrammed = new Set();
+  for (const t of terms.filter((x) => x.term.includes(' ')).slice(0, 30)) for (const part of t.term.split(' ')) bigrammed.add(part);
+  return terms.filter((t) => t.term.includes(' ') || !bigrammed.has(t.term)).slice(0, 40);
+}
+function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+document.getElementById('pdf-input').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const buf = await f.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    let text = '';
+    for (let p = 1; p <= Math.min(pdf.numPages, 6); p++) {
+      const pg = await pdf.getPage(p);
+      const content = await pg.getTextContent();
+      text += content.items.map((i) => i.str).join(' ') + '\n';
+    }
+    if (text.trim().length > 50) {
+      document.getElementById('resume-text').value = text.trim();
+    } else {
+      alert('Could not extract text from this PDF — it may be image-based. Paste the text instead.');
+    }
+  } catch (err) { alert('PDF read failed — paste the text instead.'); }
+});
+
+document.getElementById('scan-btn').addEventListener('click', () => {
+  const resume = document.getElementById('resume-text').value.toLowerCase();
+  const jd = document.getElementById('jd-text').value;
+  if (resume.trim().length < 100) { alert('Paste your resume text first (or drop the PDF).'); return; }
+  if (jd.trim().length < 100) { alert('Paste the job description.'); return; }
+  const terms = keyTerms(jd);
+  const matched = [], missing = [];
+  for (const t of terms) {
+    const needle = t.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    (new RegExp('\\b' + needle.replace(/\s+/g, '\\s*') + '\\b').test(resume) ? matched : missing).push(t.term);
+  }
+  const score = terms.length ? Math.round((matched.length / terms.length) * 100) : 0;
+  const color = score >= 70 ? '#047857' : score >= 45 ? '#B45309' : '#B91C1C';
+  const firstMissing = missing.slice(0, 3);
+  const restMissing = missing.slice(3);
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').innerHTML = `
+    <div class="result-card">
+      <div class="score-hero">
+        <div class="score-num" style="color:${color}">${score}%</div>
+        <div>
+          <div style="font-weight:700;font-size:16px">keyword coverage — ${matched.length} of ${terms.length} posting terms found</div>
+          <div style="font-size:13px;color:#64748B">score bands: 70%+ strong · 45–70% competitive with gaps · below 45% the machine likely never showed you to a human</div>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin:12px 0 4px">present in your resume</div>
+      <div>${matched.slice(0, 18).map((t) => `<span class="kw have">${esc(t)}</span>`).join('')}${matched.length > 18 ? `<span class="kw have">+${matched.length - 18} more</span>` : ''}</div>
+      <div style="font-size:13px;font-weight:600;margin:14px 0 4px">missing — the gaps the ATS sees</div>
+      <div>${firstMissing.map((t) => `<span class="kw miss">${esc(t)}</span>`).join('') || '<span style="font-size:13px;color:#047857">no major gaps — strong coverage</span>'}</div>
+      ${restMissing.length > 0 || true ? `
+      <div class="masked-zone">
+        <div class="masked-content">
+          <div style="margin:6px 0 14px">${(restMissing.length ? restMissing : ['continuous delivery','stakeholder management','system design']).slice(0, 12).map((t) => `<span class="kw miss">${esc(t)}</span>`).join('')}</div>
+          <h3 style="margin-top:8px">the full report in the workspace</h3>
+          <p style="font-size:14px">ATS parse simulation of your actual PDF — what Taleo/Workday/iCIMS extract versus what you see · deep line-by-line requirement verdicts · tailoring that reorders and tightens your real evidence — never invents · live matched job inventory · application autofill with memory that compounds · pipeline tracking with dead-posting detection.</p>
+        </div>
+        <div class="mask-overlay">
+          <div class="mask-note">${restMissing.length > 0 ? `+${restMissing.length} more gap${restMissing.length === 1 ? '' : 's'} — and the full report — wait inside` : 'the full report waits inside'} — free, private, open-source</div>
+          <a class="btn" href="https://app.resume-scan.com/signup">Sign in to unlock the workspace</a>
+        </div>
+      </div>` : ''}
+    </div>`;
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+</script>
+</body>
+</html>
